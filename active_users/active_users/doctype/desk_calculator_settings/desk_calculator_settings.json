@@ -1,0 +1,509 @@
+{
+ "doctype": "DocType",
+ "name": "Desk Calculator Settings",
+ "module": "Active Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 15:00:00.000000",
+ "modified": "2026-12-12 14:54:38.029238",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 1,
+   "export": 0,
+   "report": 0,
+   "share": 0
+  }
+ ],
+ "field_order": [
+  "tab_general",
+  "section_main",
+  "enable_calculator",
+  "keyboard_shortcut",
+  "column_break_main",
+  "preview_html",
+  "section_where",
+  "apply_to",
+  "doctypes",
+  "column_break_where",
+  "show_on_form",
+  "show_on_list",
+  "show_on_report",
+  "show_navbar_icon",
+  "floating_launcher",
+  "section_who",
+  "audience",
+  "roles",
+  "users",
+  "tab_look",
+  "section_button",
+  "button_label",
+  "button_placement",
+  "button_group",
+  "button_icon",
+  "column_break_button",
+  "button_style",
+  "button_color_1",
+  "button_color_2",
+  "section_window",
+  "calc_theme",
+  "accent_color",
+  "accent_color_2",
+  "animated_border",
+  "column_break_window",
+  "window_width",
+  "key_size",
+  "start_position",
+  "remember_position",
+  "always_on_top",
+  "tab_features",
+  "section_maths",
+  "decimal_places",
+  "thousands_separator",
+  "percent_key",
+  "column_break_maths",
+  "memory_keys",
+  "tax_keys",
+  "tax_label",
+  "tax_rate",
+  "section_productivity",
+  "insert_into_field",
+  "pick_from_field",
+  "copy_on_click",
+  "column_break_productivity",
+  "history",
+  "history_size",
+  "keyboard_typing",
+  "keep_open_across_pages"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_general",
+   "fieldtype": "Tab Break",
+   "label": "General",
+   "idx": 1
+  },
+  {
+   "fieldname": "section_main",
+   "fieldtype": "Section Break",
+   "label": "Calculator",
+   "idx": 2
+  },
+  {
+   "fieldname": "enable_calculator",
+   "fieldtype": "Check",
+   "label": "Enable Calculator",
+   "default": "1",
+   "description": "Master switch. Changes reach open browsers within a few seconds, no reload needed.",
+   "idx": 3
+  },
+  {
+   "fieldname": "keyboard_shortcut",
+   "fieldtype": "Select",
+   "label": "Keyboard Shortcut",
+   "options": "Alt+Shift+C\nCtrl+Alt+C\nAlt+C\nNone",
+   "default": "Alt+Shift+C",
+   "description": "Opens / closes the calculator from anywhere.",
+   "idx": 4
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Preview",
+   "idx": 6
+  },
+  {
+   "fieldname": "section_where",
+   "fieldtype": "Section Break",
+   "label": "Where It Appears",
+   "idx": 7
+  },
+  {
+   "fieldname": "apply_to",
+   "fieldtype": "Select",
+   "label": "Apply To",
+   "options": "All DocTypes\nSelected DocTypes Only\nAll Except Selected",
+   "default": "All DocTypes",
+   "idx": 8
+  },
+  {
+   "fieldname": "doctypes",
+   "fieldtype": "Table MultiSelect",
+   "label": "DocTypes",
+   "options": "Active Users DocType",
+   "depends_on": "eval:doc.apply_to!='All DocTypes'",
+   "idx": 9
+  },
+  {
+   "fieldname": "column_break_where",
+   "fieldtype": "Column Break",
+   "idx": 10
+  },
+  {
+   "fieldname": "show_on_form",
+   "fieldtype": "Check",
+   "label": "Button on Document Forms",
+   "default": "1",
+   "idx": 11
+  },
+  {
+   "fieldname": "show_on_list",
+   "fieldtype": "Check",
+   "label": "Button on List / Report View",
+   "default": "0",
+   "idx": 12
+  },
+  {
+   "fieldname": "show_on_report",
+   "fieldtype": "Check",
+   "label": "Button on Query & Script Reports",
+   "default": "0",
+   "idx": 13
+  },
+  {
+   "fieldname": "show_navbar_icon",
+   "fieldtype": "Check",
+   "label": "Icon in Navbar (Everywhere)",
+   "default": "0",
+   "idx": 14
+  },
+  {
+   "fieldname": "floating_launcher",
+   "fieldtype": "Check",
+   "label": "Floating Round Button (Everywhere)",
+   "default": "0",
+   "idx": 15
+  },
+  {
+   "fieldname": "section_who",
+   "fieldtype": "Section Break",
+   "label": "Who Can Use It",
+   "idx": 16
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Select",
+   "label": "Available To",
+   "options": "All Desk Users\nSelected Roles\nSelected Users\nSelected Roles or Users",
+   "default": "All Desk Users",
+   "idx": 17
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles",
+   "options": "Active Users Role",
+   "depends_on": "eval:['Selected Roles','Selected Roles or Users'].includes(doc.audience)",
+   "idx": 18
+  },
+  {
+   "fieldname": "users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Users",
+   "options": "Active Users Member",
+   "depends_on": "eval:['Selected Users','Selected Roles or Users'].includes(doc.audience)",
+   "idx": 19
+  },
+  {
+   "fieldname": "tab_look",
+   "fieldtype": "Tab Break",
+   "label": "Button & Look",
+   "idx": 20
+  },
+  {
+   "fieldname": "section_button",
+   "fieldtype": "Section Break",
+   "label": "Toolbar Button",
+   "idx": 21
+  },
+  {
+   "fieldname": "button_label",
+   "fieldtype": "Data",
+   "label": "Button Label",
+   "default": "Calculator",
+   "idx": 22
+  },
+  {
+   "fieldname": "button_placement",
+   "fieldtype": "Select",
+   "label": "Placement",
+   "options": "Toolbar Button\nInside a Menu Group",
+   "default": "Toolbar Button",
+   "idx": 23
+  },
+  {
+   "fieldname": "button_group",
+   "fieldtype": "Data",
+   "label": "Menu Group Name",
+   "default": "Tools",
+   "depends_on": "eval:doc.button_placement=='Inside a Menu Group'",
+   "idx": 24
+  },
+  {
+   "fieldname": "button_icon",
+   "fieldtype": "Check",
+   "label": "Show Icon on Button",
+   "default": "1",
+   "idx": 25
+  },
+  {
+   "fieldname": "column_break_button",
+   "fieldtype": "Column Break",
+   "idx": 26
+  },
+  {
+   "fieldname": "button_style",
+   "fieldtype": "Select",
+   "label": "Button Style",
+   "options": "Gradient\nTheme Primary\nPlain",
+   "default": "Plain",
+   "idx": 27
+  },
+  {
+   "fieldname": "button_color_1",
+   "fieldtype": "Color",
+   "label": "Gradient Colour 1",
+   "default": "#ff2d75",
+   "depends_on": "eval:doc.button_style=='Gradient'",
+   "idx": 28
+  },
+  {
+   "fieldname": "button_color_2",
+   "fieldtype": "Color",
+   "label": "Gradient Colour 2",
+   "default": "#ff69b4",
+   "depends_on": "eval:doc.button_style=='Gradient'",
+   "idx": 29
+  },
+  {
+   "fieldname": "section_window",
+   "fieldtype": "Section Break",
+   "label": "Calculator Window",
+   "idx": 30
+  },
+  {
+   "fieldname": "calc_theme",
+   "fieldtype": "Select",
+   "label": "Theme",
+   "options": "Neutral (v16)\nLuxe Dark (Original)\nClean Light\nFrosted Glass\nMidnight Blue\nEmerald\nSunset\nGraphite",
+   "default": "Neutral (v16)",
+   "idx": 31
+  },
+  {
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour",
+   "description": "Leave empty to use the theme's colours.",
+   "idx": 32
+  },
+  {
+   "fieldname": "accent_color_2",
+   "fieldtype": "Color",
+   "label": "Accent Colour 2",
+   "idx": 33
+  },
+  {
+   "fieldname": "animated_border",
+   "fieldtype": "Check",
+   "label": "Animated Gradient Border",
+   "default": "1",
+   "idx": 34
+  },
+  {
+   "fieldname": "column_break_window",
+   "fieldtype": "Column Break",
+   "idx": 35
+  },
+  {
+   "fieldname": "window_width",
+   "fieldtype": "Int",
+   "label": "Width (px)",
+   "default": "290",
+   "description": "240 to 420",
+   "idx": 36
+  },
+  {
+   "fieldname": "key_size",
+   "fieldtype": "Select",
+   "label": "Key Size",
+   "options": "Compact\nNormal\nLarge",
+   "default": "Normal",
+   "idx": 37
+  },
+  {
+   "fieldname": "start_position",
+   "fieldtype": "Select",
+   "label": "Opens At",
+   "options": "Top Right\nTop Left\nBottom Right\nBottom Left\nCenter",
+   "default": "Top Right",
+   "idx": 38
+  },
+  {
+   "fieldname": "remember_position",
+   "fieldtype": "Check",
+   "label": "Remember Where I Drag It",
+   "default": "1",
+   "idx": 39
+  },
+  {
+   "fieldname": "always_on_top",
+   "fieldtype": "Check",
+   "label": "Stay Above Dialogs",
+   "default": "1",
+   "idx": 40
+  },
+  {
+   "fieldname": "tab_features",
+   "fieldtype": "Tab Break",
+   "label": "Features",
+   "idx": 41
+  },
+  {
+   "fieldname": "section_maths",
+   "fieldtype": "Section Break",
+   "label": "Maths",
+   "idx": 42
+  },
+  {
+   "fieldname": "decimal_places",
+   "fieldtype": "Int",
+   "label": "Decimal Places",
+   "default": "2",
+   "description": "0 to 9",
+   "idx": 43
+  },
+  {
+   "fieldname": "thousands_separator",
+   "fieldtype": "Check",
+   "label": "Thousands Separator (1,234,567)",
+   "default": "1",
+   "idx": 44
+  },
+  {
+   "fieldname": "percent_key",
+   "fieldtype": "Check",
+   "label": "% Key",
+   "default": "1",
+   "description": "200 + 10% = 220, 200 × 10% = 20 (like a desk calculator)",
+   "idx": 45
+  },
+  {
+   "fieldname": "column_break_maths",
+   "fieldtype": "Column Break",
+   "idx": 46
+  },
+  {
+   "fieldname": "memory_keys",
+   "fieldtype": "Check",
+   "label": "Memory Keys (MC MR M+ M−)",
+   "default": "1",
+   "idx": 47
+  },
+  {
+   "fieldname": "tax_keys",
+   "fieldtype": "Check",
+   "label": "+Tax / −Tax Keys",
+   "default": "1",
+   "idx": 48
+  },
+  {
+   "fieldname": "tax_label",
+   "fieldtype": "Data",
+   "label": "Tax Name",
+   "default": "GST",
+   "depends_on": "tax_keys",
+   "idx": 49
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Float",
+   "label": "Tax Rate (%)",
+   "default": "18",
+   "depends_on": "tax_keys",
+   "idx": 50
+  },
+  {
+   "fieldname": "section_productivity",
+   "fieldtype": "Section Break",
+   "label": "Productivity",
+   "idx": 51
+  },
+  {
+   "fieldname": "insert_into_field",
+   "fieldtype": "Check",
+   "label": "Insert Result into Field",
+   "default": "1",
+   "description": "Click a number field (Qty, Rate, Amount…) on the form, then press ⤵ to put the result there.",
+   "idx": 52
+  },
+  {
+   "fieldname": "pick_from_field",
+   "fieldtype": "Check",
+   "label": "Take Value from Field",
+   "default": "1",
+   "description": "Press ⤴ to add the value of the last clicked number field to the calculation.",
+   "idx": 53
+  },
+  {
+   "fieldname": "copy_on_click",
+   "fieldtype": "Check",
+   "label": "Click Result to Copy",
+   "default": "1",
+   "idx": 54
+  },
+  {
+   "fieldname": "column_break_productivity",
+   "fieldtype": "Column Break",
+   "idx": 55
+  },
+  {
+   "fieldname": "history",
+   "fieldtype": "Check",
+   "label": "History",
+   "default": "1",
+   "idx": 56
+  },
+  {
+   "fieldname": "history_size",
+   "fieldtype": "Int",
+   "label": "Keep Last N Calculations",
+   "default": "20",
+   "depends_on": "history",
+   "idx": 57
+  },
+  {
+   "fieldname": "keyboard_typing",
+   "fieldtype": "Check",
+   "label": "Type with Keyboard",
+   "default": "1",
+   "idx": 58
+  },
+  {
+   "fieldname": "keep_open_across_pages",
+   "fieldtype": "Check",
+   "label": "Keep Open When Moving to Another Page",
+   "default": "1",
+   "idx": 59
+  }
+ ],
+ "issingle": 1
+}

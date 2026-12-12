@@ -1,0 +1,1178 @@
+/* ==========================================================================
+   Active Users – Login Page Themes
+   Body classes: au-lt  au-lt-<template>  au-lt-layout-<layout>  au-lt-dark ...
+   Colours come from CSS variables injected per theme (--au-primary etc.)
+   ========================================================================== */
+
+/* ----------------------------------------------------------------- base vars */
+body.au-lt {
+	--au-primary: #2563eb;
+	--au-accent: #0ea5e9;
+	--au-bg: #f5f7fb;
+	--au-bg-image: none;
+	--au-card-bg: #ffffff;
+	--au-card-text: #0f172a;
+	--au-muted: #64748b;
+	--au-input-bg: #f8fafc;
+	--au-input-border: #e2e8f0;
+	--au-input-text: #0f172a;
+	--au-radius: 20px;
+	--au-card-border: 1px solid rgba(15, 23, 42, 0.06);
+	--au-card-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.22);
+	--au-card-blur: none;
+	--au-page-text: #0f172a;
+	--au-btn-text: #ffffff;
+	--au-btn-bg: linear-gradient(135deg, var(--au-primary), var(--au-accent));
+	--au-brand-bg: linear-gradient(150deg, var(--au-primary), var(--au-accent));
+	--au-brand-text: #ffffff;
+	--au-heading-font: inherit;
+	--au-split: 46%;
+	background: var(--au-bg) !important;
+	color: var(--au-page-text);
+	min-height: 100vh;
+	overflow-x: hidden;
+	font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+body.au-lt.au-lt-dark {
+	--au-card-bg: rgba(15, 23, 42, 0.74);
+	--au-card-text: #f1f5f9;
+	--au-muted: #94a3b8;
+	--au-input-bg: rgba(255, 255, 255, 0.06);
+	--au-input-border: rgba(255, 255, 255, 0.13);
+	--au-input-text: #f1f5f9;
+	--au-card-border: 1px solid rgba(255, 255, 255, 0.09);
+	--au-card-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+	--au-page-text: #e2e8f0;
+}
+
+/* ----------------------------------------------------------------- page frame */
+body.au-lt.au-lt-hide-nav .navbar,
+body.au-lt.au-lt-hide-nav nav.navbar,
+body.au-lt.au-lt-hide-nav .web-footer,
+body.au-lt.au-lt-hide-nav footer.web-footer,
+body.au-lt.au-lt-hide-nav .page-breadcrumbs,
+body.au-lt.au-lt-hide-nav .page-header-wrapper {
+	display: none !important;
+}
+
+.au-lt-bg {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+body.au-lt .au-lt-main {
+	position: relative;
+	z-index: 2;
+	min-height: 100vh;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	padding: 88px 20px 72px !important;
+	margin: 0 !important;
+	max-width: none !important;
+	width: 100% !important;
+	background: transparent !important;
+}
+
+body.au-lt .au-lt-chain {
+	margin: 0 !important;
+	padding: 0 !important;
+	max-width: none !important;
+	width: 100% !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	min-height: 0 !important;
+}
+
+body.au-lt.au-lt-pos-left .au-lt-main { justify-content: flex-start; padding-left: 8vw !important; }
+body.au-lt.au-lt-pos-right .au-lt-main { justify-content: flex-end; padding-right: 8vw !important; }
+body.au-lt.au-lt-pos-left section[class*="for-"],
+body.au-lt.au-lt-pos-right section[class*="for-"] { margin: 0 !important; }
+
+/* ----------------------------------------------------------------- the card */
+body.au-lt section[class*="for-"] {
+	position: relative;
+	width: 100%;
+	max-width: 430px;
+	margin: 0 auto !important;
+	background: var(--au-card-bg);
+	color: var(--au-card-text);
+	border-radius: var(--au-radius);
+	border: var(--au-card-border);
+	box-shadow: var(--au-card-shadow);
+	padding: 36px 34px 28px;
+	-webkit-backdrop-filter: var(--au-card-blur);
+	backdrop-filter: var(--au-card-blur);
+}
+
+/* reveal: hidden until the script has arranged the page (with a safety timeout) */
+body.au-lt:not(.au-lt-ready) section[class*="for-"] {
+	opacity: 0;
+	animation: auLtReveal 0.01s 1.6s forwards;
+}
+body.au-lt.au-lt-ready section[class*="for-"] {
+	animation: auLtCardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes auLtReveal { to { opacity: 1; } }
+@keyframes auLtCardIn {
+	from { opacity: 0; transform: translateY(14px) scale(0.985); }
+	to { opacity: 1; transform: none; }
+}
+
+body.au-lt section[class*="for-"] .page-card,
+body.au-lt section[class*="for-"] .login-content {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	max-width: none !important;
+	width: 100% !important;
+}
+
+body.au-lt .page-card-head {
+	text-align: center;
+	padding: 0 0 22px !important;
+	margin: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+}
+body.au-lt .page-card-head .app-logo {
+	display: block;
+	height: 52px;
+	width: auto;
+	max-width: 180px;
+	object-fit: contain;
+	margin: 0 auto 16px;
+}
+body.au-lt .page-card-head h4 {
+	font-family: var(--au-heading-font);
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--au-card-text);
+	margin: 0;
+}
+body.au-lt .au-lt-greeting {
+	display: block;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--au-primary);
+	margin-bottom: 6px;
+}
+body.au-lt.au-lt-dark .au-lt-greeting { color: var(--au-accent); }
+body.au-lt .au-lt-sub {
+	color: var(--au-muted);
+	font-size: 13.5px;
+	margin: 8px 0 0;
+	line-height: 1.5;
+}
+
+body.au-lt .page-card-body { padding: 0 !important; }
+body.au-lt .form-group { margin-bottom: 14px; }
+body.au-lt .email-field,
+body.au-lt .password-field { position: relative; }
+
+body.au-lt section[class*="for-"] .form-control {
+	height: 48px !important;
+	background: var(--au-input-bg) !important;
+	border: 1px solid var(--au-input-border) !important;
+	color: var(--au-input-text) !important;
+	border-radius: 12px !important;
+	font-size: 14px !important;
+	padding-left: 44px !important;
+	padding-right: 64px !important;
+	box-shadow: none !important;
+	transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+body.au-lt section[class*="for-"] .form-control::placeholder { color: var(--au-muted); opacity: 0.8; }
+body.au-lt section[class*="for-"] .form-control:focus {
+	border-color: var(--au-primary) !important;
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--au-primary) 20%, transparent) !important;
+	outline: none;
+}
+body.au-lt section[class*="for-"] .field-icon {
+	/* !important: v15 login.bundle.css pins icons at top:5px with a 4-class selector */
+	position: absolute !important;
+	left: 14px !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	color: var(--au-muted);
+	stroke: currentColor;
+	width: 18px;
+	height: 18px;
+	pointer-events: none;
+	z-index: 2;
+}
+body.au-lt .toggle-password,
+body.au-lt .au-lt-eye {
+	position: absolute !important;
+	right: 12px !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--au-muted) !important;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 4px 6px;
+	z-index: 3;
+	user-select: none;
+}
+body.au-lt .toggle-password:hover,
+body.au-lt .au-lt-eye:hover { color: var(--au-primary) !important; }
+
+body.au-lt .forgot-password-message {
+	text-align: right;
+	margin: 4px 0 18px !important;
+	font-size: 13px;
+}
+body.au-lt section[class*="for-"] a { color: var(--au-primary); font-weight: 500; }
+body.au-lt.au-lt-dark section[class*="for-"] a { color: var(--au-accent); }
+
+body.au-lt .page-card-actions { padding: 0 !important; }
+body.au-lt section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]) {
+	height: 48px;
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: var(--au-btn-bg) !important;
+	color: var(--au-btn-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.01em;
+	box-shadow: 0 12px 26px -12px var(--au-primary) !important;
+	transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+body.au-lt section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]):hover {
+	transform: translateY(-1px);
+	filter: brightness(1.05);
+	box-shadow: 0 16px 30px -12px var(--au-primary) !important;
+}
+body.au-lt section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]):active { transform: translateY(0); }
+body.au-lt section[class*="for-"] .btn-default,
+body.au-lt section[class*="for-"] .btn-secondary,
+body.au-lt section[class*="for-"] .btn-login-option {
+	border-radius: 12px !important;
+	background: var(--au-input-bg) !important;
+	border: 1px solid var(--au-input-border) !important;
+	color: var(--au-card-text) !important;
+	min-height: 44px;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+body.au-lt .login-divider,
+body.au-lt .social-logins p { color: var(--au-muted); }
+body.au-lt .sign-up-message,
+body.au-lt .text-muted { color: var(--au-muted) !important; }
+body.au-lt .sign-up-message { margin-top: 18px; font-size: 13px; }
+
+/* ----------------------------------------------------------------- helpers */
+.au-lt-caps {
+	display: none;
+	align-items: center;
+	gap: 6px;
+	margin: 6px 2px 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: #d97706;
+}
+.au-lt-caps.show { display: flex; }
+
+.au-lt-notice {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: 13px;
+	line-height: 1.45;
+	padding: 10px 12px;
+	border-radius: 12px;
+	margin: 0 0 18px;
+	text-align: left;
+	border: 1px solid transparent;
+}
+.au-lt-notice-info { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.au-lt-notice-success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.au-lt-notice-warning { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.au-lt-notice-danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+.au-lt-topbar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 3;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px 28px;
+	pointer-events: none;
+}
+.au-lt-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 700;
+	font-size: 15px;
+	color: var(--au-page-text);
+	pointer-events: auto;
+}
+.au-lt-chip img { height: 30px; width: 30px; object-fit: contain; border-radius: 8px; }
+.au-lt-clock {
+	text-align: right;
+	color: var(--au-page-text);
+	line-height: 1.2;
+	opacity: 0.9;
+}
+.au-lt-clock b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.au-lt-clock span { font-size: 12px; opacity: 0.75; }
+
+.au-lt-footer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 3;
+	display: flex;
+	justify-content: center;
+	gap: 14px;
+	align-items: center;
+	flex-wrap: wrap;
+	padding: 16px 20px;
+	font-size: 12px;
+	color: var(--au-page-text);
+	opacity: 0.72;
+	pointer-events: none;
+}
+.au-lt-secure { display: inline-flex; gap: 5px; align-items: center; }
+.au-lt-offline {
+	position: fixed;
+	top: 16px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+	background: #dc2626;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 8px 16px;
+	border-radius: 999px;
+	box-shadow: 0 10px 25px -10px rgba(220, 38, 38, 0.8);
+	display: none;
+}
+.au-lt-offline.show { display: block; }
+
+/* ----------------------------------------------------------------- split layout */
+.au-lt-brand { display: none; }
+body.au-lt.au-lt-split .au-lt-brand {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	width: var(--au-split);
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 48px 56px;
+	background: var(--au-brand-bg);
+	color: var(--au-brand-text);
+	overflow: hidden;
+}
+body.au-lt.au-lt-layout-split-left .au-lt-brand { left: 0; }
+body.au-lt.au-lt-layout-split-right .au-lt-brand { right: 0; }
+body.au-lt.au-lt-layout-split-left .au-lt-main { margin-left: var(--au-split) !important; width: calc(100% - var(--au-split)) !important; }
+body.au-lt.au-lt-layout-split-right .au-lt-main { margin-right: var(--au-split) !important; width: calc(100% - var(--au-split)) !important; }
+body.au-lt.au-lt-split .au-lt-topbar,
+body.au-lt.au-lt-split .au-lt-footer { display: none; }
+body.au-lt.au-lt-split section[class*="for-"] { box-shadow: 0 10px 40px -20px rgba(15, 23, 42, 0.25); }
+
+.au-lt-brand > * { position: relative; z-index: 1; }
+.au-lt-brand-top { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+.au-lt-brand-top img { height: 40px; width: 40px; object-fit: contain; border-radius: 10px; background: rgba(255, 255, 255, 0.14); padding: 4px; }
+.au-lt-brand-mid { max-width: 460px; }
+.au-lt-brand-mid .au-lt-greeting { color: inherit !important; opacity: 0.8; }
+.au-lt-brand-tag {
+	font-family: var(--au-heading-font);
+	font-size: clamp(28px, 3vw, 42px);
+	line-height: 1.12;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	margin: 0 0 26px;
+	color: inherit;
+}
+.au-lt-features { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.au-lt-features li { display: flex; gap: 12px; align-items: center; font-size: 15px; opacity: 0.95; }
+.au-lt-features li i {
+	flex: 0 0 26px;
+	height: 26px;
+	border-radius: 8px;
+	display: grid;
+	place-items: center;
+	background: rgba(255, 255, 255, 0.16);
+	font-style: normal;
+	font-size: 13px;
+}
+.au-lt-brand-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; font-size: 13px; opacity: 0.85; }
+.au-lt-brand-bot .au-lt-clock { color: inherit; text-align: left; }
+.au-lt-brand-art { position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none; }
+
+@media (max-width: 960px) {
+	body.au-lt.au-lt-split .au-lt-brand { display: none; }
+	body.au-lt.au-lt-split .au-lt-main { margin: 0 !important; width: 100% !important; }
+	body.au-lt.au-lt-split .au-lt-topbar,
+	body.au-lt.au-lt-split .au-lt-footer { display: flex; }
+	body.au-lt.au-lt-pos-left .au-lt-main,
+	body.au-lt.au-lt-pos-right .au-lt-main { justify-content: center; padding-left: 20px !important; padding-right: 20px !important; }
+}
+@media (max-width: 520px) {
+	body.au-lt section[class*="for-"] { padding: 28px 22px 22px; border-radius: 18px; }
+	.au-lt-clock { display: none; }
+	.au-lt-topbar { padding: 16px 18px; }
+}
+
+/* ----------------------------------------------------------------- shared decorations */
+.au-blob {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(70px);
+	opacity: 0.55;
+	animation: auBlob 20s ease-in-out infinite alternate;
+	will-change: transform;
+}
+.au-blob.b1 { width: 560px; height: 560px; background: var(--au-primary); top: -160px; left: -120px; }
+.au-blob.b2 { width: 520px; height: 520px; background: var(--au-accent); bottom: -180px; right: -120px; animation-delay: -6s; }
+.au-blob.b3 { width: 380px; height: 380px; background: #f472b6; top: 35%; left: 55%; opacity: 0.35; animation-delay: -12s; }
+@keyframes auBlob {
+	0% { transform: translate(0, 0) scale(1); }
+	50% { transform: translate(70px, 40px) scale(1.12); }
+	100% { transform: translate(-40px, 70px) scale(0.94); }
+}
+
+.au-waves { position: absolute; left: 0; right: 0; bottom: 0; height: 32vh; min-height: 180px; }
+.au-waves svg { position: absolute; bottom: 0; width: 200%; height: 100%; }
+.au-waves .w1 { animation: auWave 18s linear infinite; opacity: 0.35; }
+.au-waves .w2 { animation: auWave 12s linear infinite reverse; opacity: 0.5; }
+.au-waves .w3 { animation: auWave 24s linear infinite; opacity: 0.85; }
+@keyframes auWave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.au-shape { position: absolute; opacity: 0.6; animation: auFloat 16s ease-in-out infinite; }
+.au-shape.circle { border-radius: 50%; border: 3px solid var(--au-primary); }
+.au-shape.square { border-radius: 10px; border: 3px solid var(--au-accent); }
+.au-shape.dot { border-radius: 50%; background: var(--au-accent); opacity: 0.35; }
+.au-shape.tri { width: 0 !important; height: 0 !important; border-left: 18px solid transparent; border-right: 18px solid transparent; border-bottom: 32px solid color-mix(in srgb, var(--au-primary) 45%, transparent); }
+.au-shape.plus::before,
+.au-shape.plus::after { content: ""; position: absolute; background: var(--au-primary); border-radius: 3px; }
+.au-shape.plus::before { left: 45%; top: 0; width: 10%; height: 100%; }
+.au-shape.plus::after { top: 45%; left: 0; height: 10%; width: 100%; }
+@keyframes auFloat {
+	0%, 100% { transform: translateY(0) rotate(0deg); }
+	50% { transform: translateY(-34px) rotate(160deg); }
+}
+
+.au-ring {
+	position: absolute;
+	border-radius: 50%;
+	border: 1.5px solid rgba(255, 255, 255, 0.35);
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	animation: auRing 30s linear infinite;
+}
+.au-ring::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
+@keyframes auRing { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.au-particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* =========================================================================
+   THEMES
+   ========================================================================= */
+
+/* 1. Aurora Glass ------------------------------------------------------- */
+body.au-lt.au-lt-aurora {
+	--au-card-bg: rgba(255, 255, 255, 0.07);
+	--au-card-border: 1px solid rgba(255, 255, 255, 0.16);
+	--au-card-blur: blur(24px) saturate(150%);
+	--au-input-bg: rgba(255, 255, 255, 0.07);
+}
+
+/* 2. Corporate Split ---------------------------------------------------- */
+body.au-lt.au-lt-corporate {
+	--au-brand-bg:
+		radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.5px) 0 0 / 22px 22px,
+		linear-gradient(155deg, var(--au-primary) 0%, color-mix(in srgb, var(--au-primary) 60%, #0b1026) 100%);
+	--au-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+	--au-card-border: 1px solid #e5e9f2;
+}
+body.au-lt-corporate .au-lt-brand-art::after {
+	content: "";
+	position: absolute;
+	width: 540px;
+	height: 540px;
+	right: -220px;
+	bottom: -220px;
+	border-radius: 50%;
+	border: 70px solid rgba(255, 255, 255, 0.07);
+}
+
+/* 3. Minimal Light ------------------------------------------------------ */
+body.au-lt.au-lt-minimal {
+	--au-btn-bg: var(--au-primary);
+	--au-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 20px 40px -24px rgba(0, 0, 0, 0.18);
+	--au-card-border: 1px solid #ececec;
+	--au-radius: 16px;
+	--au-input-bg: #ffffff;
+}
+body.au-lt-minimal .au-lt-bg {
+	background-image:
+		linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+	background-size: 34px 34px;
+	-webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+	mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+}
+body.au-lt-minimal section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]) { box-shadow: none !important; }
+
+/* 4. Midnight Neon ------------------------------------------------------ */
+body.au-lt.au-lt-midnight {
+	--au-card-bg: rgba(8, 12, 24, 0.82);
+	--au-card-border: 1px solid color-mix(in srgb, var(--au-primary) 45%, transparent);
+	--au-card-shadow: 0 0 0 1px color-mix(in srgb, var(--au-primary) 15%, transparent), 0 0 60px -12px color-mix(in srgb, var(--au-primary) 60%, transparent);
+	--au-btn-text: #04111a;
+}
+body.au-lt-midnight .au-lt-bg {
+	background:
+		radial-gradient(ellipse 80% 50% at 50% 100%, color-mix(in srgb, var(--au-accent) 35%, transparent), transparent 70%),
+		var(--au-bg);
+}
+body.au-lt-midnight .au-lt-bg::before {
+	content: "";
+	position: absolute;
+	left: -50%;
+	right: -50%;
+	bottom: -10%;
+	height: 60%;
+	background-image:
+		linear-gradient(color-mix(in srgb, var(--au-primary) 45%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--au-primary) 45%, transparent) 1px, transparent 1px);
+	background-size: 60px 60px;
+	transform: perspective(500px) rotateX(62deg);
+	transform-origin: center top;
+	-webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+	mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+	animation: auGrid 6s linear infinite;
+}
+@keyframes auGrid { to { background-position: 0 60px, 0 0; } }
+
+/* 5. Sunset Glow -------------------------------------------------------- */
+body.au-lt-sunset .au-lt-bg { background: linear-gradient(135deg, var(--au-accent) 0%, var(--au-primary) 58%, color-mix(in srgb, var(--au-primary) 60%, #4c0519) 100%); }
+body.au-lt.au-lt-sunset { --au-page-text: #ffffff; --au-card-shadow: 0 30px 70px -20px rgba(76, 5, 25, 0.45); }
+
+/* 6. Ocean Breeze ------------------------------------------------------- */
+body.au-lt-ocean .au-lt-bg { background: linear-gradient(180deg, color-mix(in srgb, var(--au-accent) 18%, #ffffff) 0%, var(--au-bg) 55%, #ffffff 100%); }
+body.au-lt-ocean .au-waves path { fill: var(--au-primary); }
+body.au-lt-ocean .au-waves .w1 path { fill: var(--au-accent); }
+
+/* 7. Emerald Split ------------------------------------------------------ */
+body.au-lt.au-lt-emerald {
+	--au-split: 44%;
+	--au-brand-bg: linear-gradient(160deg, var(--au-primary) 0%, color-mix(in srgb, var(--au-primary) 55%, #022c22) 100%);
+}
+body.au-lt-emerald .au-blob { opacity: 0.18; }
+body.au-lt-emerald .au-lt-brand-art::before,
+body.au-lt-emerald .au-lt-brand-art::after {
+	content: "";
+	position: absolute;
+	border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+	background: rgba(255, 255, 255, 0.08);
+	animation: auMorph 14s ease-in-out infinite alternate;
+}
+body.au-lt-emerald .au-lt-brand-art::before { width: 420px; height: 420px; top: -120px; right: -100px; }
+body.au-lt-emerald .au-lt-brand-art::after { width: 320px; height: 320px; bottom: -80px; left: -80px; background: color-mix(in srgb, var(--au-accent) 30%, transparent); animation-delay: -5s; }
+@keyframes auMorph {
+	0% { border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%; transform: rotate(0); }
+	100% { border-radius: 40% 60% 60% 40% / 40% 60% 40% 60%; transform: rotate(40deg); }
+}
+
+/* 8. Industrial Steel --------------------------------------------------- */
+body.au-lt.au-lt-industrial {
+	--au-card-bg: #1f2329;
+	--au-card-border: 1px solid #2f353d;
+	--au-btn-text: #1a1a1a;
+	--au-btn-bg: linear-gradient(135deg, var(--au-primary), var(--au-accent));
+	--au-radius: 10px;
+	--au-brand-bg:
+		repeating-linear-gradient(-45deg, color-mix(in srgb, var(--au-primary) 18%, transparent) 0 16px, transparent 16px 32px) 0 100% / 100% 70px no-repeat,
+		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 100% 6px,
+		linear-gradient(160deg, #2c3138 0%, #121417 100%);
+}
+body.au-lt-industrial .au-lt-brand-tag { color: var(--au-primary); text-transform: uppercase; letter-spacing: 0.01em; }
+body.au-lt-industrial .au-lt-features li i { background: color-mix(in srgb, var(--au-primary) 25%, transparent); color: var(--au-primary); }
+body.au-lt-industrial section[class*="for-"] .form-control { border-radius: 8px !important; }
+body.au-lt-industrial section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]) { border-radius: 8px !important; text-transform: uppercase; letter-spacing: 0.06em; }
+body.au-lt-industrial section[class*="for-"]::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 24px;
+	right: 24px;
+	height: 4px;
+	border-radius: 0 0 4px 4px;
+	background: repeating-linear-gradient(-45deg, var(--au-primary) 0 10px, #1a1a1a 10px 20px);
+}
+
+/* 9. Textile Weave ------------------------------------------------------ */
+body.au-lt.au-lt-textile {
+	--au-brand-bg:
+		repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 12px),
+		repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 12px),
+		repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 6px),
+		linear-gradient(140deg, var(--au-primary) 0%, var(--au-accent) 100%);
+}
+body.au-lt-textile .au-lt-brand-art::after {
+	content: "";
+	position: absolute;
+	right: -60px;
+	top: 18%;
+	width: 260px;
+	height: 260px;
+	border-radius: 50%;
+	border: 2px dashed rgba(255, 255, 255, 0.35);
+	animation: auRing 50s linear infinite;
+}
+
+/* 10. Geometric Flow ---------------------------------------------------- */
+body.au-lt-geometric .au-lt-bg {
+	background:
+		radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--au-primary) 12%, transparent), transparent 40%),
+		radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--au-accent) 14%, transparent), transparent 40%),
+		var(--au-bg);
+}
+
+/* 11. Constellation ----------------------------------------------------- */
+body.au-lt.au-lt-constellation {
+	--au-card-bg: rgba(2, 6, 23, 0.6);
+	--au-card-blur: blur(14px);
+	--au-card-border: 1px solid rgba(148, 163, 184, 0.18);
+}
+body.au-lt-constellation .au-lt-bg { background: radial-gradient(ellipse at top, #1e1b4b 0%, var(--au-bg) 60%); }
+
+/* 12. Photo Spotlight --------------------------------------------------- */
+body.au-lt.au-lt-photo {
+	--au-card-bg: rgba(15, 23, 42, 0.55);
+	--au-card-blur: blur(20px) saturate(140%);
+	--au-card-border: 1px solid rgba(255, 255, 255, 0.18);
+}
+body.au-lt-photo .au-lt-bg {
+	background:
+		linear-gradient(180deg, rgba(2, 6, 23, 0.25) 0%, rgba(2, 6, 23, 0.7) 100%),
+		linear-gradient(120deg, #334155, var(--au-primary) 55%, #0f172a);
+	background-size: cover;
+}
+body.au-lt-photo.au-lt-has-image .au-lt-bg {
+	background:
+		linear-gradient(180deg, rgba(2, 6, 23, 0.2) 0%, rgba(2, 6, 23, 0.68) 100%),
+		var(--au-bg-image) center / cover no-repeat;
+	animation: auKen 40s ease-in-out infinite alternate;
+}
+@keyframes auKen { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* any theme with an uploaded background image (except photo/split) */
+body.au-lt.au-lt-has-image:not(.au-lt-photo):not(.au-lt-split) .au-lt-bg {
+	background: var(--au-bg-image) center / cover no-repeat;
+}
+body.au-lt.au-lt-has-image.au-lt-split .au-lt-brand {
+	background:
+		linear-gradient(160deg, color-mix(in srgb, var(--au-primary) 80%, transparent), rgba(2, 6, 23, 0.7)),
+		var(--au-bg-image) center / cover no-repeat;
+}
+
+/* 13. Royal Gold -------------------------------------------------------- */
+body.au-lt.au-lt-royal {
+	--au-heading-font: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	--au-card-bg: #111112;
+	--au-card-border: 1px solid color-mix(in srgb, var(--au-primary) 55%, transparent);
+	--au-card-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 0 6px rgba(212, 162, 76, 0.06);
+	--au-btn-text: #1a1405;
+	--au-radius: 6px;
+	--au-input-bg: #0b0b0c;
+	--au-input-border: #2a2620;
+}
+body.au-lt-royal .au-lt-bg {
+	background:
+		repeating-linear-gradient(135deg, color-mix(in srgb, var(--au-primary) 9%, transparent) 0 1px, transparent 1px 22px),
+		repeating-linear-gradient(45deg, color-mix(in srgb, var(--au-primary) 6%, transparent) 0 1px, transparent 1px 22px),
+		radial-gradient(ellipse at center, #1a160d 0%, var(--au-bg) 70%);
+}
+body.au-lt-royal section[class*="for-"]::after {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	border: 1px solid color-mix(in srgb, var(--au-primary) 25%, transparent);
+	border-radius: 3px;
+	pointer-events: none;
+}
+body.au-lt-royal .au-lt-greeting,
+body.au-lt-royal section[class*="for-"] a { color: var(--au-primary) !important; }
+body.au-lt-royal section[class*="for-"] .form-control,
+body.au-lt-royal section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]) { border-radius: 4px !important; }
+body.au-lt-royal section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]) { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px !important; }
+
+/* 14. Clinical Clean ---------------------------------------------------- */
+body.au-lt.au-lt-clinical {
+	--au-split: 44%;
+	--au-brand-bg:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1.5'/%3E%3C/svg%3E"),
+		linear-gradient(165deg, var(--au-primary) 0%, color-mix(in srgb, var(--au-primary) 60%, #042f2e) 100%);
+	--au-card-border: 1px solid #e2eeee;
+	--au-input-bg: #f7fbfb;
+}
+body.au-lt-clinical .au-lt-bg { background: radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--au-accent) 10%, transparent), transparent 45%), var(--au-bg); }
+
+/* 15. Soft Pastel ------------------------------------------------------- */
+body.au-lt.au-lt-pastel {
+	--au-card-bg: var(--au-bg);
+	--au-card-border: 1px solid rgba(255, 255, 255, 0.6);
+	--au-card-shadow: 16px 16px 36px #cfd6e2, -16px -16px 36px #ffffff;
+	--au-input-bg: var(--au-bg);
+	--au-input-border: transparent;
+	--au-radius: 28px;
+}
+body.au-lt-pastel .au-blob { opacity: 0.28; filter: blur(90px); }
+body.au-lt-pastel .au-blob.b3 { background: #a7f3d0; }
+body.au-lt-pastel section[class*="for-"] .form-control {
+	box-shadow: inset 4px 4px 10px #cfd6e2, inset -4px -4px 10px #ffffff !important;
+	border-radius: 14px !important;
+}
+body.au-lt-pastel section[class*="for-"] .form-control:focus {
+	box-shadow: inset 4px 4px 10px #cfd6e2, inset -4px -4px 10px #ffffff, 0 0 0 3px color-mix(in srgb, var(--au-primary) 25%, transparent) !important;
+}
+body.au-lt-pastel section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]) { border-radius: 14px !important; }
+
+/* =========================================================================
+   V2 DESIGNS  (floating images, bento, banner, stack, mesh, skyline, paper)
+   ========================================================================= */
+
+/* ----------------------------------------------------------------- floating images (shared) */
+.au-floaters { position: absolute; inset: 0; pointer-events: none; z-index: 1; --px: 0px; --py: 0px; }
+.au-floater {
+	position: absolute;
+	margin: 0;
+	width: clamp(150px, 15vw, 230px);
+	transform: translate(calc(var(--px) * var(--depth, 1)), calc(var(--py) * var(--depth, 1))) rotate(var(--r, 0deg));
+	transition: transform 0.35s ease-out;
+}
+.au-floater-in {
+	border-radius: 16px;
+	overflow: hidden;
+	background: #fff;
+	box-shadow: 0 24px 50px -18px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.06);
+	animation: auBob 7s ease-in-out infinite;
+	animation-delay: var(--delay, 0s);
+}
+.au-floater img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: cover; }
+.au-floater figcaption { font-size: 12px; font-weight: 600; color: #334155; padding: 8px 12px 10px; background: #fff; }
+.au-motion-drift .au-floater-in { animation: auDrift 16s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.au-motion-orbit .au-floater-in { animation: auOrbit 14s linear infinite; animation-delay: var(--delay, 0s); }
+.au-motion-static .au-floater-in { animation: none; }
+@keyframes auBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-16px) rotate(1.5deg); } }
+@keyframes auDrift {
+	0%, 100% { transform: translate(0, 0); }
+	25% { transform: translate(18px, -14px); }
+	50% { transform: translate(-6px, -26px); }
+	75% { transform: translate(-18px, -8px); }
+}
+@keyframes auOrbit {
+	from { transform: rotate(0deg) translateX(12px) rotate(0deg); }
+	to { transform: rotate(360deg) translateX(12px) rotate(-360deg); }
+}
+.au-floaters-few .au-floater:nth-child(n + 3) { display: none; }
+.au-floaters-soft { opacity: 0.55; }
+.au-floaters-soft .au-floater { width: clamp(120px, 11vw, 170px); }
+@media (max-width: 1100px) { .au-floaters-center .au-floater { width: 130px; } }
+@media (max-width: 900px) { .au-floaters-center, .au-floaters-banner { display: none; } }
+
+/* polaroid frames */
+.au-polaroids .au-floater-in {
+	padding: 10px 10px 0;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 18px 36px -16px rgba(68, 40, 12, 0.45);
+}
+.au-polaroids .au-floater img { border-radius: 2px; aspect-ratio: 4 / 3; object-fit: cover; }
+.au-polaroids .au-floater figcaption {
+	font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+	font-weight: 500;
+	text-align: center;
+	padding: 8px 4px 12px;
+	color: #44403c;
+}
+.au-polaroids .au-floater:not(:has(figcaption)) .au-floater-in { padding-bottom: 26px; }
+.au-polaroids .au-floater::before {
+	content: "";
+	position: absolute;
+	top: -9px;
+	left: 50%;
+	width: 54px;
+	height: 18px;
+	transform: translateX(-50%) rotate(-3deg);
+	background: rgba(250, 204, 21, 0.55);
+	z-index: 2;
+	border-radius: 2px;
+}
+
+/* glass stat chips */
+.au-chips { position: absolute; inset: 0; z-index: 2; }
+.au-chip {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 10px 16px 10px 10px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.82);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	color: #0f172a;
+	font-size: 13px;
+	font-weight: 600;
+	box-shadow: 0 16px 34px -14px rgba(15, 23, 42, 0.45);
+	animation: auBob 8s ease-in-out infinite;
+}
+.au-chip i {
+	width: 26px;
+	height: 26px;
+	border-radius: 8px;
+	display: grid;
+	place-items: center;
+	font-style: normal;
+	font-size: 12px;
+	color: #fff;
+	background: linear-gradient(135deg, var(--au-primary), var(--au-accent));
+}
+
+/* 16. Floating Showcase -------------------------------------------------- */
+body.au-lt.au-lt-showcase {
+	--au-split: 50%;
+	--au-brand-bg:
+		radial-gradient(circle at 80% 85%, rgba(255, 255, 255, 0.16), transparent 40%),
+		linear-gradient(150deg, var(--au-primary) 0%, var(--au-accent) 100%);
+	--au-card-shadow: 0 10px 40px -18px rgba(15, 23, 42, 0.25);
+}
+body.au-lt-showcase .au-lt-brand { justify-content: flex-start; gap: 26px; }
+body.au-lt-showcase .au-lt-brand-mid { margin-top: 3vh; }
+body.au-lt-showcase .au-lt-features { grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+body.au-lt-showcase .au-lt-features li { font-size: 13.5px; }
+body.au-lt-showcase .au-lt-brand-bot { margin-top: auto; }
+body.au-lt-showcase .au-floaters-panel .au-floater { width: clamp(150px, 13vw, 210px); }
+body.au-lt-showcase .au-floater:nth-child(1) { left: 6% !important; top: 56% !important; }
+body.au-lt-showcase .au-floater:nth-child(2) { left: 42% !important; top: 50% !important; }
+body.au-lt-showcase .au-floater:nth-child(3) { left: 66% !important; top: 66% !important; }
+body.au-lt-showcase .au-floater:nth-child(4) { left: 24% !important; top: 74% !important; }
+body.au-lt-showcase .au-floater:nth-child(n + 5) { display: none; }
+
+/* 17. Bento Grid --------------------------------------------------------- */
+body.au-lt.au-lt-bento {
+	--au-split: 54%;
+	--au-brand-bg: #e7e5e4;
+	--au-brand-text: #1c1917;
+	--au-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	--au-card-border: 1px solid #e7e5e4;
+	--au-radius: 22px;
+}
+body.au-lt-bento .au-lt-brand { padding: 22px; justify-content: center; }
+.au-bento {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	grid-auto-rows: minmax(84px, auto);
+	gap: 12px;
+	height: 100%;
+	align-content: center;
+}
+.au-tile {
+	background: #fff;
+	border-radius: 20px;
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 6px;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	animation: auTileIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.au-tile:nth-child(2) { animation-delay: 0.05s; } .au-tile:nth-child(3) { animation-delay: 0.1s; }
+.au-tile:nth-child(4) { animation-delay: 0.15s; } .au-tile:nth-child(5) { animation-delay: 0.2s; }
+.au-tile:nth-child(6) { animation-delay: 0.25s; } .au-tile:nth-child(7) { animation-delay: 0.3s; }
+.au-tile:nth-child(8) { animation-delay: 0.35s; } .au-tile:nth-child(9) { animation-delay: 0.4s; }
+@keyframes auTileIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+.au-tile-hero { grid-column: span 3; grid-row: span 2; background: linear-gradient(145deg, var(--au-primary), color-mix(in srgb, var(--au-primary) 55%, #022c22)); color: #fff; justify-content: space-between; }
+.au-tile-hero h1 { font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; margin: 0; color: #fff; }
+.au-tile-hero .au-lt-brand-top img { background: rgba(255, 255, 255, 0.16); }
+.au-tile-clock { grid-row: span 2; background: var(--au-accent); color: #1c1917; }
+.au-tile-clock b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.au-tile-clock span { font-size: 12px; opacity: 0.8; }
+.au-tile-clock .au-lt-greeting { color: #1c1917 !important; opacity: 0.7; }
+.au-tile-img { grid-column: span 2; grid-row: span 2; padding: 10px; background: #fafaf9; }
+.au-tile-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+.au-tile-wide { grid-column: span 2; }
+.au-tile-feat { grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; font-size: 13.5px; font-weight: 600; }
+.au-tile-feat i { flex: 0 0 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 17px; background: color-mix(in srgb, var(--au-primary) 12%, #fff); }
+.au-tile-foot { grid-column: span 4; font-size: 12px; color: #78716c; padding: 10px 16px; background: transparent; box-shadow: none; }
+
+/* 18. Floating Islands ---------------------------------------------------- */
+body.au-lt.au-lt-islands {
+	--au-card-bg: rgba(255, 255, 255, 0.72);
+	--au-card-blur: blur(20px) saturate(160%);
+	--au-card-border: 1px solid rgba(255, 255, 255, 0.8);
+	--au-card-shadow: 0 30px 70px -24px rgba(37, 99, 235, 0.35);
+}
+body.au-lt-islands .au-blob { opacity: 0.32; }
+body.au-lt-islands .au-lt-bg { background: linear-gradient(160deg, #eef2ff, #faf5ff 60%, #ecfeff); }
+
+/* 19. Polaroid Wall -------------------------------------------------------- */
+body.au-lt.au-lt-polaroids {
+	--au-card-border: 1px solid #f3e8d7;
+	--au-card-shadow: 0 26px 60px -24px rgba(120, 72, 20, 0.35);
+	--au-heading-font: Georgia, "Times New Roman", serif;
+}
+body.au-lt-polaroids .au-lt-bg {
+	background:
+		radial-gradient(rgba(120, 72, 20, 0.07) 1px, transparent 1.5px) 0 0 / 18px 18px,
+		var(--au-bg);
+}
+
+/* 20. Card Stack ----------------------------------------------------------- */
+body.au-lt.au-lt-stack {
+	--au-card-border: 2px solid #0f172a;
+	--au-radius: 18px;
+	--au-card-shadow:
+		12px 12px 0 -2px var(--au-accent),
+		12px 12px 0 0 #0f172a,
+		24px 24px 0 -2px var(--au-primary),
+		24px 24px 0 0 #0f172a;
+	--au-input-border: #0f172a33;
+}
+body.au-lt-stack section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]) {
+	background: var(--au-primary) !important;
+	border: 2px solid #0f172a !important;
+	box-shadow: 4px 4px 0 #0f172a !important;
+}
+body.au-lt-stack section[class*="for-"] :is(.btn-primary, .es-button[data-variant="solid"]):hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #0f172a !important; }
+body.au-lt-stack .au-lt-bg {
+	background:
+		radial-gradient(#0f172a22 1.2px, transparent 1.5px) 0 0 / 22px 22px,
+		var(--au-bg);
+}
+
+/* 21. Hero Banner ---------------------------------------------------------- */
+.au-lt-hero { display: none; }
+body.au-lt-banner .au-lt-hero {
+	display: block;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 52vh;
+	min-height: 340px;
+	z-index: 1;
+	overflow: hidden;
+	color: #fff;
+	background:
+		radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18), transparent 35%),
+		linear-gradient(120deg, var(--au-primary), var(--au-accent));
+	border-radius: 0 0 36px 36px;
+}
+.au-lt-hero-text { position: absolute; left: 6vw; top: 50%; transform: translateY(-62%); max-width: 44vw; z-index: 2; }
+.au-lt-hero-text h1 { color: #fff; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 10px; }
+.au-lt-hero-text p { opacity: 0.85; font-size: 14px; margin: 0; }
+.au-lt-hero-text .au-lt-greeting { color: rgba(255, 255, 255, 0.85) !important; }
+body.au-lt-banner .au-lt-main { align-items: flex-start; padding-top: max(34vh, 220px) !important; }
+body.au-lt-banner .au-lt-topbar .au-lt-chip,
+body.au-lt-banner .au-lt-topbar .au-lt-clock { color: #fff; }
+body.au-lt-banner .au-floaters-banner .au-floater { width: clamp(140px, 12vw, 200px); }
+@media (max-width: 900px) {
+	.au-lt-hero-text { max-width: 86vw; transform: translateY(-80%); }
+	body.au-lt-banner .au-lt-main { padding-top: 40vh !important; }
+}
+
+/* 22. Gradient Mesh -------------------------------------------------------- */
+body.au-lt.au-lt-mesh {
+	--au-card-bg: rgba(255, 255, 255, 0.66);
+	--au-card-blur: blur(26px) saturate(170%);
+	--au-card-border: 1px solid rgba(255, 255, 255, 0.75);
+}
+body.au-lt-mesh .au-lt-bg {
+	background:
+		radial-gradient(at 10% 20%, color-mix(in srgb, var(--au-primary) 55%, transparent) 0, transparent 50%),
+		radial-gradient(at 90% 10%, color-mix(in srgb, var(--au-accent) 55%, transparent) 0, transparent 50%),
+		radial-gradient(at 50% 95%, rgba(103, 232, 249, 0.6) 0, transparent 50%),
+		radial-gradient(at 85% 75%, rgba(253, 224, 71, 0.45) 0, transparent 45%),
+		radial-gradient(at 15% 85%, rgba(196, 181, 253, 0.6) 0, transparent 45%),
+		var(--au-bg);
+	background-size: 160% 160%;
+	animation: auMesh 22s ease-in-out infinite alternate;
+}
+@keyframes auMesh {
+	0% { background-position: 0% 0%; }
+	50% { background-position: 100% 40%; }
+	100% { background-position: 30% 100%; }
+}
+
+/* 23. City Skyline --------------------------------------------------------- */
+body.au-lt.au-lt-skyline {
+	--au-card-bg: rgba(17, 24, 39, 0.78);
+	--au-card-blur: blur(12px);
+	--au-card-border: 1px solid rgba(253, 230, 138, 0.18);
+	--au-btn-text: #1f1300;
+}
+body.au-lt-skyline .au-lt-bg { background: linear-gradient(180deg, #020617 0%, #0b1120 55%, #1e1b4b 100%); }
+.au-skyline { position: absolute; inset: 0; }
+.au-skyline svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 38vh; min-height: 200px; }
+.au-wins rect { fill: var(--au-accent); animation: auWin 6s ease-in-out infinite; }
+@keyframes auWin { 0%, 100% { opacity: 0.9; } 45% { opacity: 0.15; } 55% { opacity: 0.85; } }
+.au-moon {
+	position: absolute;
+	top: 12vh;
+	right: 14vw;
+	width: 90px;
+	height: 90px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 35%, #fffbeb, #fde68a 60%, #f59e0b);
+	box-shadow: 0 0 60px 14px rgba(253, 230, 138, 0.35);
+}
+.au-stars {
+	position: absolute;
+	inset: 0 0 40% 0;
+	background-image:
+		radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 60%, #fff, transparent),
+		radial-gradient(1.5px 1.5px at 55% 25%, #fff, transparent), radial-gradient(1px 1px at 70% 50%, #fff, transparent),
+		radial-gradient(1px 1px at 85% 15%, #fff, transparent), radial-gradient(1.5px 1.5px at 20% 80%, #fff, transparent),
+		radial-gradient(1px 1px at 45% 45%, #fff, transparent), radial-gradient(1px 1px at 92% 70%, #fff, transparent);
+	background-size: 420px 300px;
+	animation: auTwinkle 5s ease-in-out infinite alternate;
+}
+@keyframes auTwinkle { from { opacity: 0.5; } to { opacity: 1; } }
+
+/* 24. Paper Layers --------------------------------------------------------- */
+body.au-lt.au-lt-paper { --au-card-shadow: 0 30px 60px -28px rgba(2, 132, 199, 0.45); --au-card-border: 1px solid #e0f2fe; }
+.au-paper-top, .au-paper-bot { position: absolute; left: -4%; width: 108%; filter: drop-shadow(0 -6px 12px rgba(2, 132, 199, 0.12)); }
+.au-paper-top { top: 0; height: 22vh; filter: drop-shadow(0 6px 12px rgba(2, 132, 199, 0.12)); }
+.au-paper-bot { bottom: 0; height: 34vh; }
+.au-paper-top .p1 { fill: color-mix(in srgb, var(--au-primary) 25%, #fff); }
+.au-paper-top .p2 { fill: color-mix(in srgb, var(--au-primary) 45%, #fff); }
+.au-paper-bot .p1 { fill: color-mix(in srgb, var(--au-accent) 30%, #fff); }
+.au-paper-bot .p2 { fill: color-mix(in srgb, var(--au-primary) 55%, #fff); }
+.au-paper-bot .p3 { fill: var(--au-primary); }
+.au-paper-bot path, .au-paper-top path { animation: auPaper 12s ease-in-out infinite alternate; transform-origin: center; }
+.au-paper-bot .p2 { animation-delay: -4s; } .au-paper-bot .p3 { animation-delay: -8s; }
+@keyframes auPaper { from { transform: translateX(-1.5%); } to { transform: translateX(1.5%); } }
+
+/* 25. Photo Split ---------------------------------------------------------- */
+body.au-lt.au-lt-photosplit {
+	--au-split: 52%;
+	--au-brand-bg:
+		linear-gradient(180deg, rgba(2, 6, 23, 0.1) 30%, rgba(2, 6, 23, 0.7) 100%),
+		radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--au-accent) 45%, transparent), transparent 45%),
+		linear-gradient(135deg, #1e293b, var(--au-primary));
+	--au-card-shadow: none;
+	--au-card-border: 0;
+}
+body.au-lt-photosplit.au-lt-has-image .au-lt-brand {
+	background:
+		linear-gradient(180deg, rgba(2, 6, 23, 0.05) 30%, rgba(2, 6, 23, 0.75) 100%),
+		var(--au-bg-image) center / cover no-repeat;
+}
+body.au-lt-photosplit .au-lt-brand-mid { margin-top: auto; }
+body.au-lt-photosplit .au-lt-features { display: none; }
+body.au-lt-photosplit .au-lt-brand { justify-content: flex-end; gap: 28px; }
+body.au-lt-photosplit .au-floaters-panel .au-floater:nth-child(1) { left: 54% !important; top: 12% !important; }
+body.au-lt-photosplit .au-floaters-panel .au-floater:nth-child(2) { left: 60% !important; top: 40% !important; }
+body.au-lt-photosplit .au-chip:nth-child(1) { left: 8% !important; top: 14% !important; }
+body.au-lt-photosplit .au-chip:nth-child(2) { left: 14% !important; top: 34% !important; }
+body.au-lt-photosplit .au-chip:nth-child(3) { left: 30% !important; top: 52% !important; }
+
+/* motion off */
+body.au-lt-noanim .au-floater { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+	.au-floater-in, .au-chip, .au-tile, .au-wins rect, .au-stars, .au-paper-bot path, .au-paper-top path, body.au-lt-mesh .au-lt-bg { animation: none !important; }
+}
+
+/* ----------------------------------------------------------------- preview bar */
+.au-lt-preview-bar {
+	position: fixed;
+	bottom: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px 8px 16px;
+	background: rgba(15, 23, 42, 0.92);
+	color: #fff;
+	border-radius: 999px;
+	box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+	font-size: 13px;
+	white-space: nowrap;
+	max-width: calc(100vw - 24px);
+	overflow-x: auto;
+}
+.au-lt-pb-label { opacity: 0.6; }
+.au-lt-pb-name { margin-right: 6px; }
+.au-lt-pb-btn {
+	display: inline-flex;
+	align-items: center;
+	height: 32px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff !important;
+	text-decoration: none !important;
+	font-weight: 600;
+	border: 0;
+}
+.au-lt-pb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.au-lt-pb-apply { background: #22c55e; color: #052e16 !important; }
+.au-lt-pb-apply:hover { background: #4ade80; }
+body.au-lt-preview .au-lt-footer { bottom: 58px; }
+
+/* ----------------------------------------------------------------- motion */
+body.au-lt-noanim *,
+body.au-lt-noanim *::before,
+body.au-lt-noanim *::after { animation: none !important; transition: none !important; }
+body.au-lt-noanim:not(.au-lt-ready) section[class*="for-"],
+body.au-lt-noanim section[class*="for-"] { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+	.au-blob, .au-waves svg, .au-shape, .au-ring, .au-lt-bg, .au-lt-bg::before, .au-lt-brand-art::before, .au-lt-brand-art::after { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- version 16 login markup */
+/* v16 has no icons inside the fields, a centred-or-left head, its own subtitle line and .es-button buttons */
+body.au-lt section[class*="for-"] .email-field:not(:has(.field-icon)) .form-control,
+body.au-lt section[class*="for-"] .password-field:not(:has(.field-icon)) .form-control { padding-left: 14px !important; }
+body.au-lt .page-card-head-text .au-lt-sub ~ .page-card-subtitle { display: none !important; }
+body.au-lt .page-card-head.items-start { align-items: center !important; text-align: center; }
+body.au-lt .page-card-head-text { align-items: center; }
+body.au-lt .page-card-head .app-logo { margin-left: auto; margin-right: auto; }
+body.au-lt section[class*="for-"] .form-group label { color: var(--au-muted) !important; font-size: 12.5px !important; font-weight: 500; }
+body.au-lt section[class*="for-"] .password-field > svg:not(.field-icon) { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--au-muted); }
+body.au-lt section[class*="for-"] .es-button[data-variant="solid"] { height: 48px; border: 0; color: #fff !important; font-weight: 600; font-size: 14.5px; cursor: pointer; }
+body.au-lt section[class*="for-"] .es-button.btn-login-option { height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+body.au-lt .page-card-actions { gap: 10px !important; }
+body.au-lt .page-card-head-text,
+body.au-lt .page-card-head-text h4 { text-align: center !important; width: 100%; }
+body.au-lt.au-lt-split .page-card-head-text,
+body.au-lt.au-lt-split .page-card-head-text h4 { text-align: left !important; }
+body.au-lt.au-lt-split .page-card-head-text { align-items: flex-start; }
+body.au-lt.au-lt-split .page-card-head.items-start { align-items: flex-start !important; text-align: left; }
+body.au-lt.au-lt-split .page-card-head .app-logo { margin-left: 0; }

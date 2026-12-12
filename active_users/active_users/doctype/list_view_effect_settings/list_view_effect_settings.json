@@ -1,0 +1,797 @@
+{
+ "doctype": "DocType",
+ "name": "List View Effect Settings",
+ "module": "Active Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-12-12 14:31:34.774108",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 1,
+   "export": 0,
+   "report": 0,
+   "share": 0
+  }
+ ],
+ "field_order": [
+  "tab_general",
+  "section_main",
+  "enable_effects",
+  "effect_type",
+  "emoji_list",
+  "particle_image",
+  "column_break_main",
+  "preview_html",
+  "section_where",
+  "apply_to",
+  "doctypes",
+  "column_break_where",
+  "show_on_list",
+  "show_on_report",
+  "show_on_kanban",
+  "show_on_workspace",
+  "area",
+  "section_who",
+  "audience",
+  "roles",
+  "users",
+  "column_break_who",
+  "allow_user_toggle",
+  "disable_on_mobile",
+  "respect_reduced_motion",
+  "toggle_position",
+  "low_power_mode",
+  "tab_appearance",
+  "section_particles",
+  "particle_count",
+  "min_size",
+  "max_size",
+  "shape",
+  "column_break_particles",
+  "color_palette",
+  "custom_colors",
+  "glow",
+  "glow_size",
+  "max_opacity",
+  "blend_mode",
+  "random_sizes",
+  "section_motion",
+  "speed",
+  "sway_distance",
+  "column_break_motion",
+  "blink",
+  "travel",
+  "stay_below_dialogs",
+  "section_direction",
+  "direction",
+  "wind",
+  "column_break_direction",
+  "rotate",
+  "spin_speed",
+  "tab_interaction",
+  "section_click",
+  "click_burst",
+  "burst_size",
+  "column_break_click",
+  "cursor_trail",
+  "trail_density",
+  "section_celebrate",
+  "celebrate_enabled",
+  "celebrate_on",
+  "celebrate_style",
+  "column_break_celebrate",
+  "celebrate_doctypes",
+  "celebrate_message",
+  "tab_timing",
+  "section_timing",
+  "auto_stop_after",
+  "fade_out",
+  "show_once_per_session",
+  "column_break_timing",
+  "pause_when_hidden",
+  "section_schedule",
+  "active_from",
+  "column_break_schedule",
+  "active_until",
+  "section_days",
+  "on_monday",
+  "on_tuesday",
+  "on_wednesday",
+  "on_thursday",
+  "column_break_days",
+  "on_friday",
+  "on_saturday",
+  "on_sunday",
+  "column_break_hours",
+  "daily_from",
+  "daily_to",
+  "tab_rules",
+  "section_rules",
+  "rules"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_general",
+   "fieldtype": "Tab Break",
+   "label": "General",
+   "idx": 1
+  },
+  {
+   "fieldname": "section_main",
+   "fieldtype": "Section Break",
+   "label": "Effect",
+   "idx": 2
+  },
+  {
+   "fieldname": "enable_effects",
+   "fieldtype": "Check",
+   "label": "Enable List View Effects",
+   "default": "0",
+   "description": "Master switch. Changes reach open browsers within a few seconds, no reload needed.",
+   "idx": 3
+  },
+  {
+   "fieldname": "effect_type",
+   "fieldtype": "Select",
+   "label": "Effect",
+   "options": "Rising Stars\nFalling Snow\nConfetti\nBubbles\nFireflies\nTwinkling Stars\nShooting Stars\nRain\nHearts\nPetals\nAutumn Leaves\nBalloons\nEmoji Rain\nFireworks\nFloating Orbs\nSparkle Dust",
+   "default": "Rising Stars",
+   "description": "Rising Stars is the original moving-stars effect. Try the Quick Presets above the preview for ready-made looks.",
+   "idx": 4
+  },
+  {
+   "fieldname": "emoji_list",
+   "fieldtype": "Data",
+   "label": "Emojis",
+   "default": "🎉 ⭐ ✨ 🎊",
+   "description": "Used by Emoji Rain and the Emoji shape. Separate with spaces.",
+   "depends_on": "eval:doc.effect_type=='Emoji Rain' || doc.shape=='Emoji'",
+   "idx": 5
+  },
+  {
+   "fieldname": "particle_image",
+   "fieldtype": "Attach Image",
+   "label": "Particle Image",
+   "description": "Small PNG/SVG (e.g. your logo or a coin) used by the Image shape.",
+   "depends_on": "eval:doc.shape=='Image'",
+   "idx": 6
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break",
+   "idx": 7
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Preview",
+   "idx": 8
+  },
+  {
+   "fieldname": "section_where",
+   "fieldtype": "Section Break",
+   "label": "Where",
+   "idx": 9
+  },
+  {
+   "fieldname": "apply_to",
+   "fieldtype": "Select",
+   "label": "Apply To",
+   "options": "All DocTypes\nSelected DocTypes Only\nAll Except Selected",
+   "default": "All DocTypes",
+   "idx": 10
+  },
+  {
+   "fieldname": "doctypes",
+   "fieldtype": "Table MultiSelect",
+   "label": "DocTypes",
+   "options": "Active Users DocType",
+   "depends_on": "eval:doc.apply_to!='All DocTypes'",
+   "idx": 11
+  },
+  {
+   "fieldname": "column_break_where",
+   "fieldtype": "Column Break",
+   "idx": 12
+  },
+  {
+   "fieldname": "show_on_list",
+   "fieldtype": "Check",
+   "label": "List View",
+   "default": "1",
+   "idx": 13
+  },
+  {
+   "fieldname": "show_on_report",
+   "fieldtype": "Check",
+   "label": "Report View",
+   "default": "0",
+   "idx": 14
+  },
+  {
+   "fieldname": "show_on_kanban",
+   "fieldtype": "Check",
+   "label": "Kanban View",
+   "default": "0",
+   "idx": 15
+  },
+  {
+   "fieldname": "show_on_workspace",
+   "fieldtype": "Check",
+   "label": "Workspace Pages",
+   "default": "0",
+   "description": "Also on workspace (module home) pages",
+   "idx": 16
+  },
+  {
+   "fieldname": "area",
+   "fieldtype": "Select",
+   "label": "Area",
+   "options": "Full Screen\nList Area Only\nTop Band",
+   "default": "Full Screen",
+   "description": "Top Band keeps the effect above the list header, clear of the rows.",
+   "idx": 17
+  },
+  {
+   "fieldname": "section_who",
+   "fieldtype": "Section Break",
+   "label": "Who Sees It",
+   "idx": 18
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Select",
+   "label": "Show To",
+   "options": "All Desk Users\nSelected Roles\nSelected Users\nSelected Roles or Users",
+   "default": "All Desk Users",
+   "idx": 19
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles",
+   "options": "Active Users Role",
+   "depends_on": "eval:['Selected Roles','Selected Roles or Users'].includes(doc.audience)",
+   "idx": 20
+  },
+  {
+   "fieldname": "users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Users",
+   "options": "Active Users Member",
+   "depends_on": "eval:['Selected Users','Selected Roles or Users'].includes(doc.audience)",
+   "idx": 21
+  },
+  {
+   "fieldname": "column_break_who",
+   "fieldtype": "Column Break",
+   "idx": 22
+  },
+  {
+   "fieldname": "allow_user_toggle",
+   "fieldtype": "Check",
+   "label": "Let Each User Switch It Off",
+   "default": "1",
+   "description": "Adds a small sparkle button on the list view. The choice is remembered on that browser.",
+   "idx": 23
+  },
+  {
+   "fieldname": "disable_on_mobile",
+   "fieldtype": "Check",
+   "label": "Turn Off on Phones",
+   "default": "1",
+   "idx": 24
+  },
+  {
+   "fieldname": "respect_reduced_motion",
+   "fieldtype": "Check",
+   "label": "Respect 'Reduce Motion' Setting",
+   "default": "1",
+   "description": "Users who asked their device for less animation will not see effects.",
+   "idx": 25
+  },
+  {
+   "fieldname": "toggle_position",
+   "fieldtype": "Select",
+   "label": "Switch Button Position",
+   "options": "Bottom Right\nBottom Left\nTop Right",
+   "default": "Bottom Right",
+   "depends_on": "allow_user_toggle",
+   "idx": 26
+  },
+  {
+   "fieldname": "low_power_mode",
+   "fieldtype": "Check",
+   "label": "Lighter on Slow Computers",
+   "default": "1",
+   "description": "Uses fewer particles on computers with few processor cores or little memory.",
+   "idx": 27
+  },
+  {
+   "fieldname": "tab_appearance",
+   "fieldtype": "Tab Break",
+   "label": "Appearance",
+   "idx": 28
+  },
+  {
+   "fieldname": "section_particles",
+   "fieldtype": "Section Break",
+   "label": "Particles",
+   "idx": 29
+  },
+  {
+   "fieldname": "particle_count",
+   "fieldtype": "Int",
+   "label": "Number of Particles",
+   "default": "25",
+   "description": "1 to 150",
+   "idx": 30
+  },
+  {
+   "fieldname": "min_size",
+   "fieldtype": "Int",
+   "label": "Smallest Size (px)",
+   "default": "5",
+   "idx": 31
+  },
+  {
+   "fieldname": "max_size",
+   "fieldtype": "Int",
+   "label": "Largest Size (px)",
+   "default": "15",
+   "idx": 32
+  },
+  {
+   "fieldname": "shape",
+   "fieldtype": "Select",
+   "label": "Shape",
+   "options": "Circle\nStar\nSparkle\nSquare\nHeart\nDiamond\nTriangle\nRing\nSnowflake\nLeaf\nEmoji\nImage\nMixed",
+   "default": "Circle",
+   "idx": 33
+  },
+  {
+   "fieldname": "column_break_particles",
+   "fieldtype": "Column Break",
+   "idx": 34
+  },
+  {
+   "fieldname": "color_palette",
+   "fieldtype": "Select",
+   "label": "Colours",
+   "options": "Festive (Original)\nGold & Silver\nPastel\nBrand Blue\nRainbow\nWinter\nGreen & White\nNeutral (v16)\nOcean\nSunset\nNeon\nCandy\nAutumn\nMonochrome\nCustom",
+   "default": "Festive (Original)",
+   "idx": 35
+  },
+  {
+   "fieldname": "custom_colors",
+   "fieldtype": "Small Text",
+   "label": "Custom Colours",
+   "depends_on": "eval:doc.color_palette=='Custom'",
+   "description": "Hex colours separated by commas, e.g. #FFD700, #FFFFFF, #2563EB",
+   "idx": 36
+  },
+  {
+   "fieldname": "glow",
+   "fieldtype": "Check",
+   "label": "Glow",
+   "default": "1",
+   "idx": 37
+  },
+  {
+   "fieldname": "glow_size",
+   "fieldtype": "Int",
+   "label": "Glow Size (px)",
+   "default": "8",
+   "depends_on": "glow",
+   "idx": 38
+  },
+  {
+   "fieldname": "max_opacity",
+   "fieldtype": "Percent",
+   "label": "Maximum Opacity",
+   "default": "100",
+   "idx": 39
+  },
+  {
+   "fieldname": "blend_mode",
+   "fieldtype": "Select",
+   "label": "Blend Mode",
+   "options": "Normal\nScreen\nLighten\nMultiply\nOverlay",
+   "default": "Normal",
+   "description": "Screen and Lighten make colours glow on dark backgrounds.",
+   "idx": 40
+  },
+  {
+   "fieldname": "random_sizes",
+   "fieldtype": "Check",
+   "label": "Mix Sizes for Depth",
+   "default": "1",
+   "description": "Small particles move slower and look further away.",
+   "idx": 41
+  },
+  {
+   "fieldname": "section_motion",
+   "fieldtype": "Section Break",
+   "label": "Motion",
+   "idx": 42
+  },
+  {
+   "fieldname": "speed",
+   "fieldtype": "Select",
+   "label": "Speed",
+   "options": "Very Slow\nSlow\nNormal\nFast\nVery Fast",
+   "default": "Normal",
+   "description": "Normal = 5 to 11 seconds per journey (same as the original).",
+   "idx": 43
+  },
+  {
+   "fieldname": "sway_distance",
+   "fieldtype": "Int",
+   "label": "Sway (px)",
+   "default": "10",
+   "idx": 44
+  },
+  {
+   "fieldname": "column_break_motion",
+   "fieldtype": "Column Break",
+   "idx": 45
+  },
+  {
+   "fieldname": "blink",
+   "fieldtype": "Check",
+   "label": "Blink",
+   "default": "1",
+   "idx": 46
+  },
+  {
+   "fieldname": "travel",
+   "fieldtype": "Select",
+   "label": "Travel Distance",
+   "options": "Full Height\nBottom Half\nOriginal (800px)",
+   "default": "Full Height",
+   "idx": 47
+  },
+  {
+   "fieldname": "stay_below_dialogs",
+   "fieldtype": "Check",
+   "label": "Stay Below Dialogs & Navbar",
+   "default": "1",
+   "description": "Off = particles float over everything (original behaviour).",
+   "idx": 48
+  },
+  {
+   "fieldname": "section_direction",
+   "fieldtype": "Section Break",
+   "label": "Direction & Spin",
+   "idx": 49
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Effect Default\nUp\nDown\nLeft to Right\nRight to Left",
+   "default": "Effect Default",
+   "idx": 50
+  },
+  {
+   "fieldname": "wind",
+   "fieldtype": "Int",
+   "label": "Wind (px)",
+   "default": "0",
+   "description": "Sideways drift: negative = left, positive = right (−300 to 300).",
+   "idx": 51
+  },
+  {
+   "fieldname": "column_break_direction",
+   "fieldtype": "Column Break",
+   "idx": 52
+  },
+  {
+   "fieldname": "rotate",
+   "fieldtype": "Check",
+   "label": "Spin Particles",
+   "default": "0",
+   "idx": 53
+  },
+  {
+   "fieldname": "spin_speed",
+   "fieldtype": "Select",
+   "label": "Spin Speed",
+   "options": "Slow\nNormal\nFast",
+   "default": "Normal",
+   "depends_on": "rotate",
+   "idx": 54
+  },
+  {
+   "fieldname": "tab_interaction",
+   "fieldtype": "Tab Break",
+   "label": "Interaction",
+   "idx": 55
+  },
+  {
+   "fieldname": "section_click",
+   "fieldtype": "Section Break",
+   "label": "Click & Cursor",
+   "description": "Effects that react to the user. They only run where the effect is shown.",
+   "idx": 56
+  },
+  {
+   "fieldname": "click_burst",
+   "fieldtype": "Check",
+   "label": "Burst on Click",
+   "default": "0",
+   "description": "A small burst of particles where the user clicks on the list.",
+   "idx": 57
+  },
+  {
+   "fieldname": "burst_size",
+   "fieldtype": "Int",
+   "label": "Burst Size",
+   "default": "18",
+   "depends_on": "click_burst",
+   "idx": 58
+  },
+  {
+   "fieldname": "column_break_click",
+   "fieldtype": "Column Break",
+   "idx": 59
+  },
+  {
+   "fieldname": "cursor_trail",
+   "fieldtype": "Check",
+   "label": "Cursor Trail",
+   "default": "0",
+   "description": "Tiny sparkles follow the mouse.",
+   "idx": 60
+  },
+  {
+   "fieldname": "trail_density",
+   "fieldtype": "Select",
+   "label": "Trail Density",
+   "options": "Light\nMedium\nHeavy",
+   "default": "Light",
+   "depends_on": "cursor_trail",
+   "idx": 61
+  },
+  {
+   "fieldname": "section_celebrate",
+   "fieldtype": "Section Break",
+   "label": "Celebrate on Save",
+   "description": "Fire a celebration on a document when it is saved or submitted, e.g. a new Sales Order.",
+   "idx": 62
+  },
+  {
+   "fieldname": "celebrate_enabled",
+   "fieldtype": "Check",
+   "label": "Celebrate",
+   "default": "0",
+   "idx": 63
+  },
+  {
+   "fieldname": "celebrate_on",
+   "fieldtype": "Select",
+   "label": "When",
+   "options": "Submit\nSave or Submit\nNew Document Saved",
+   "default": "Submit",
+   "depends_on": "celebrate_enabled",
+   "idx": 64
+  },
+  {
+   "fieldname": "celebrate_style",
+   "fieldtype": "Select",
+   "label": "Style",
+   "options": "Confetti Burst\nFireworks\nStars Burst\nEmoji Burst",
+   "default": "Confetti Burst",
+   "depends_on": "celebrate_enabled",
+   "idx": 65
+  },
+  {
+   "fieldname": "column_break_celebrate",
+   "fieldtype": "Column Break",
+   "idx": 66
+  },
+  {
+   "fieldname": "celebrate_doctypes",
+   "fieldtype": "Table MultiSelect",
+   "label": "Only These DocTypes",
+   "options": "Active Users DocType",
+   "description": "Leave empty to celebrate on every DocType.",
+   "depends_on": "celebrate_enabled",
+   "idx": 67
+  },
+  {
+   "fieldname": "celebrate_message",
+   "fieldtype": "Data",
+   "label": "Message",
+   "description": "Optional pop-up, e.g. 'Great work, {0}!' ({0} = document name)",
+   "depends_on": "celebrate_enabled",
+   "idx": 68
+  },
+  {
+   "fieldname": "tab_timing",
+   "fieldtype": "Tab Break",
+   "label": "Timing & Schedule",
+   "idx": 69
+  },
+  {
+   "fieldname": "section_timing",
+   "fieldtype": "Section Break",
+   "label": "Timing",
+   "idx": 70
+  },
+  {
+   "fieldname": "auto_stop_after",
+   "fieldtype": "Int",
+   "label": "Stop After (Seconds)",
+   "default": "0",
+   "description": "0 = keep running while the list is open",
+   "idx": 71
+  },
+  {
+   "fieldname": "fade_out",
+   "fieldtype": "Check",
+   "label": "Fade Out Smoothly",
+   "default": "1",
+   "idx": 72
+  },
+  {
+   "fieldname": "show_once_per_session",
+   "fieldtype": "Check",
+   "label": "Show Only Once per DocType per Login Session",
+   "default": "0",
+   "idx": 73
+  },
+  {
+   "fieldname": "column_break_timing",
+   "fieldtype": "Column Break",
+   "idx": 74
+  },
+  {
+   "fieldname": "pause_when_hidden",
+   "fieldtype": "Check",
+   "label": "Pause When Browser Tab Is Hidden",
+   "default": "1",
+   "idx": 75
+  },
+  {
+   "fieldname": "section_schedule",
+   "fieldtype": "Section Break",
+   "label": "Schedule",
+   "description": "Optional. Use for celebrations, e.g. 14 August, Eid or year-end.",
+   "idx": 76
+  },
+  {
+   "fieldname": "active_from",
+   "fieldtype": "Datetime",
+   "label": "Start Showing From",
+   "idx": 77
+  },
+  {
+   "fieldname": "column_break_schedule",
+   "fieldtype": "Column Break",
+   "idx": 78
+  },
+  {
+   "fieldname": "active_until",
+   "fieldtype": "Datetime",
+   "label": "Stop Showing After",
+   "idx": 79
+  },
+  {
+   "fieldname": "section_days",
+   "fieldtype": "Section Break",
+   "label": "Days & Hours",
+   "description": "Leave all days unticked to show every day.",
+   "idx": 80
+  },
+  {
+   "fieldname": "on_monday",
+   "fieldtype": "Check",
+   "label": "Monday",
+   "default": "0",
+   "idx": 81
+  },
+  {
+   "fieldname": "on_tuesday",
+   "fieldtype": "Check",
+   "label": "Tuesday",
+   "default": "0",
+   "idx": 82
+  },
+  {
+   "fieldname": "on_wednesday",
+   "fieldtype": "Check",
+   "label": "Wednesday",
+   "default": "0",
+   "idx": 83
+  },
+  {
+   "fieldname": "on_thursday",
+   "fieldtype": "Check",
+   "label": "Thursday",
+   "default": "0",
+   "idx": 84
+  },
+  {
+   "fieldname": "column_break_days",
+   "fieldtype": "Column Break",
+   "idx": 85
+  },
+  {
+   "fieldname": "on_friday",
+   "fieldtype": "Check",
+   "label": "Friday",
+   "default": "0",
+   "idx": 86
+  },
+  {
+   "fieldname": "on_saturday",
+   "fieldtype": "Check",
+   "label": "Saturday",
+   "default": "0",
+   "idx": 87
+  },
+  {
+   "fieldname": "on_sunday",
+   "fieldtype": "Check",
+   "label": "Sunday",
+   "default": "0",
+   "idx": 88
+  },
+  {
+   "fieldname": "column_break_hours",
+   "fieldtype": "Column Break",
+   "idx": 89
+  },
+  {
+   "fieldname": "daily_from",
+   "fieldtype": "Time",
+   "label": "Daily From",
+   "idx": 90
+  },
+  {
+   "fieldname": "daily_to",
+   "fieldtype": "Time",
+   "label": "Daily Until",
+   "description": "Overnight windows work too, e.g. 20:00 to 02:00.",
+   "idx": 91
+  },
+  {
+   "fieldname": "tab_rules",
+   "fieldtype": "Tab Break",
+   "label": "DocType Rules",
+   "idx": 92
+  },
+  {
+   "fieldname": "section_rules",
+   "fieldtype": "Section Break",
+   "label": "Per-DocType Effects",
+   "description": "Give a DocType its own effect or colours, or tick 'No Effect' to skip it. Rows here override the main settings.",
+   "idx": 93
+  },
+  {
+   "fieldname": "rules",
+   "fieldtype": "Table",
+   "label": "Rules",
+   "options": "Active Users DocType",
+   "idx": 94
+  }
+ ],
+ "issingle": 1
+}

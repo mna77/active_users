@@ -1,0 +1,51 @@
+{
+ "doctype": "DocType",
+ "name": "Login Page Image",
+ "module": "Active Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-11-29 16:00:00.000000",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [],
+ "field_order": [
+  "image",
+  "caption",
+  "enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "caption",
+   "fieldtype": "Data",
+   "label": "Caption",
+   "in_list_view": 1,
+   "columns": 4,
+   "description": "Optional short text under the image"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "istable": 1
+}

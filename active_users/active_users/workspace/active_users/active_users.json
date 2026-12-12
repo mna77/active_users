@@ -1,0 +1,179 @@
+{
+ "doctype": "Workspace",
+ "name": "Active Users",
+ "label": "Active Users",
+ "title": "Active Users",
+ "module": "Active Users",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "users",
+ "indicator_color": "",
+ "sequence_id": 32,
+ "for_user": "",
+ "parent_page": "",
+ "restrict_to_domain": "",
+ "hide_custom": 0,
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-12 14:00:00.000000",
+ "modified": "2026-12-12 14:00:00.000000",
+ "idx": 0,
+ "docstatus": 0,
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "shortcuts": [
+  {
+   "label": "Active Users Hub",
+   "type": "Page",
+   "link_to": "active-users-hub",
+   "color": "Green",
+   "doc_view": ""
+  },
+  {
+   "label": "Active Users Settings",
+   "type": "DocType",
+   "link_to": "Active Users Settings",
+   "color": "Grey",
+   "doc_view": ""
+  },
+  {
+   "label": "List View Effects",
+   "type": "DocType",
+   "link_to": "List View Effect Settings",
+   "color": "Orange",
+   "doc_view": ""
+  },
+  {
+   "label": "Desk Calculator",
+   "type": "DocType",
+   "link_to": "Desk Calculator Settings",
+   "color": "Pink",
+   "doc_view": ""
+  },
+  {
+   "label": "Session History",
+   "type": "DocType",
+   "link_to": "Active User Session",
+   "color": "Blue",
+   "doc_view": "List"
+  },
+  {
+   "label": "Login Page Themes",
+   "type": "DocType",
+   "link_to": "Login Page Theme",
+   "color": "Purple",
+   "doc_view": "List"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Live",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Active Users Hub",
+   "link_type": "Page",
+   "link_to": "active-users-hub",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Active User Session",
+   "link_type": "DocType",
+   "link_to": "Active User Session",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Login Page",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Login Page Theme",
+   "link_type": "DocType",
+   "link_to": "Login Page Theme",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Active Users Settings",
+   "link_type": "DocType",
+   "link_to": "Active Users Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 3,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "List View Effect Settings",
+   "link_type": "DocType",
+   "link_to": "List View Effect Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Desk Calculator Settings",
+   "link_type": "DocType",
+   "link_to": "Desk Calculator Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Service Access Control",
+   "link_type": "DocType",
+   "link_to": "Service Access Control",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  }
+ ],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Active Users</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Active Users Hub\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Active Users Settings\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"List View Effects\", \"col\": 4}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Desk Calculator\", \"col\": 4}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Session History\", \"col\": 4}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Login Page Themes\", \"col\": 4}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Live\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Login Page\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]"
+}

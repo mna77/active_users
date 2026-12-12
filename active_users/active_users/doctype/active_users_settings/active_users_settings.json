@@ -1,0 +1,1000 @@
+{
+ "doctype": "DocType",
+ "name": "Active Users Settings",
+ "module": "Active Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-12-12 14:09:38.997919",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 1,
+   "export": 0,
+   "report": 0,
+   "share": 0
+  }
+ ],
+ "field_order": [
+  "tab_active_users",
+  "section_general",
+  "enable_active_users",
+  "navbar_icon_mode",
+  "hide_until",
+  "column_break_general",
+  "live_status_html",
+  "section_visibility",
+  "visibility",
+  "allowed_roles",
+  "allowed_users",
+  "column_break_visibility",
+  "manager_roles",
+  "section_listing",
+  "hide_administrator",
+  "show_self",
+  "excluded_users",
+  "column_break_listing",
+  "detail_level",
+  "section_timing",
+  "heartbeat_interval",
+  "idle_after_minutes",
+  "pause_after_minutes",
+  "column_break_timing",
+  "offline_after_seconds",
+  "panel_refresh_seconds",
+  "smart_throttle",
+  "section_panel",
+  "panel_width",
+  "panel_sort",
+  "panel_filter",
+  "column_break_panel",
+  "panel_show_page",
+  "panel_show_device",
+  "panel_show_time",
+  "column_break_panel2",
+  "panel_show_search",
+  "panel_group_status",
+  "allow_export",
+  "section_appearance",
+  "navbar_icon",
+  "icon_tooltip",
+  "launcher_place",
+  "icon_style",
+  "icon_position",
+  "column_break_appearance",
+  "show_count_badge",
+  "badge_counts",
+  "badge_style",
+  "show_on_mobile",
+  "pulse_animation",
+  "keyboard_shortcut",
+  "section_actions",
+  "allow_messaging",
+  "allow_force_logout",
+  "column_break_actions",
+  "notify_login_logout",
+  "notify_sound",
+  "allow_open_profile",
+  "section_log",
+  "keep_session_log",
+  "column_break_log",
+  "log_retention_days",
+  "tab_login_page",
+  "section_theme",
+  "enable_login_theme",
+  "theme_mode",
+  "active_theme",
+  "day_theme",
+  "night_theme",
+  "day_starts_at",
+  "night_starts_at",
+  "section_gallery",
+  "theme_gallery",
+  "section_schedule",
+  "theme_schedule",
+  "section_branding",
+  "brand_title",
+  "tagline",
+  "login_logo",
+  "column_break_branding",
+  "welcome_heading",
+  "welcome_subtext",
+  "feature_points",
+  "footer_text",
+  "section_widgets",
+  "show_greeting",
+  "show_clock",
+  "show_caps_lock_warning",
+  "column_break_widgets",
+  "show_password_toggle",
+  "remember_last_email",
+  "show_connection_status",
+  "hide_website_navbar",
+  "section_floating",
+  "use_builtin_illustrations",
+  "floating_mix",
+  "floating_count",
+  "column_break_floating",
+  "floating_motion",
+  "floating_parallax",
+  "floating_on_all_themes",
+  "floating_images",
+  "section_notice",
+  "notice_enabled",
+  "notice_style",
+  "column_break_notice",
+  "notice_text",
+  "notice_until",
+  "section_overrides",
+  "primary_color",
+  "accent_color",
+  "background_image",
+  "column_break_overrides",
+  "card_position",
+  "enable_animations",
+  "custom_css"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_active_users",
+   "fieldtype": "Tab Break",
+   "label": "Active Users",
+   "idx": 1
+  },
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "General",
+   "idx": 2
+  },
+  {
+   "fieldname": "enable_active_users",
+   "fieldtype": "Check",
+   "label": "Enable Active Users",
+   "default": "1",
+   "description": "Master switch. When off, nothing is tracked and the icon is removed for everyone.",
+   "idx": 3
+  },
+  {
+   "fieldname": "navbar_icon_mode",
+   "fieldtype": "Select",
+   "label": "Navbar Icon",
+   "options": "Show\nHide\nHide Until",
+   "default": "Show",
+   "depends_on": "enable_active_users",
+   "description": "<b>Show</b>: visible to permitted users. <b>Hide</b>: tracking continues, icon hidden. <b>Hide Until</b>: hidden temporarily and comes back on its own at the chosen time.",
+   "idx": 4
+  },
+  {
+   "fieldname": "hide_until",
+   "fieldtype": "Datetime",
+   "label": "Show Icon Again On",
+   "depends_on": "eval:doc.navbar_icon_mode=='Hide Until'",
+   "mandatory_depends_on": "eval:doc.navbar_icon_mode=='Hide Until'",
+   "idx": 5
+  },
+  {
+   "fieldname": "column_break_general",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "fieldname": "live_status_html",
+   "fieldtype": "HTML",
+   "label": "Live Status",
+   "idx": 7
+  },
+  {
+   "fieldname": "section_visibility",
+   "fieldtype": "Section Break",
+   "label": "Who Can See the Icon",
+   "depends_on": "enable_active_users",
+   "idx": 8
+  },
+  {
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "label": "Show Icon To",
+   "options": "All Desk Users\nSystem Managers Only\nSelected Roles\nSelected Users\nSelected Roles or Users",
+   "default": "All Desk Users",
+   "description": "Manager Roles (right) can always see the icon.",
+   "idx": 9
+  },
+  {
+   "fieldname": "allowed_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Allowed Roles",
+   "options": "Active Users Role",
+   "depends_on": "eval:['Selected Roles','Selected Roles or Users'].includes(doc.visibility)",
+   "idx": 10
+  },
+  {
+   "fieldname": "allowed_users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Allowed Users",
+   "options": "Active Users Member",
+   "depends_on": "eval:['Selected Users','Selected Roles or Users'].includes(doc.visibility)",
+   "idx": 11
+  },
+  {
+   "fieldname": "column_break_visibility",
+   "fieldtype": "Column Break",
+   "idx": 12
+  },
+  {
+   "fieldname": "manager_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Manager Roles",
+   "options": "Active Users Role",
+   "description": "Managers always see full details (device, browser, IP), can send pop-up messages and force logout. Defaults to System Manager when empty.",
+   "idx": 13
+  },
+  {
+   "fieldname": "section_listing",
+   "fieldtype": "Section Break",
+   "label": "Who Appears in the List",
+   "depends_on": "enable_active_users",
+   "idx": 14
+  },
+  {
+   "fieldname": "hide_administrator",
+   "fieldtype": "Check",
+   "label": "Hide Administrator",
+   "default": "1",
+   "idx": 15
+  },
+  {
+   "fieldname": "show_self",
+   "fieldtype": "Check",
+   "label": "Show the Viewer Themself in the List",
+   "default": "1",
+   "idx": 16
+  },
+  {
+   "fieldname": "excluded_users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Never Show These Users",
+   "options": "Active Users Member",
+   "description": "Useful for integration / API users or support accounts.",
+   "idx": 17
+  },
+  {
+   "fieldname": "column_break_listing",
+   "fieldtype": "Column Break",
+   "idx": 18
+  },
+  {
+   "fieldname": "detail_level",
+   "fieldtype": "Select",
+   "label": "Detail Level for Non-Managers",
+   "options": "Basic\nStandard\nFull",
+   "default": "Standard",
+   "description": "<b>Basic</b>: name and status. <b>Standard</b>: + current page and time online. <b>Full</b>: + device, browser, IP and sessions.",
+   "idx": 19
+  },
+  {
+   "fieldname": "section_timing",
+   "fieldtype": "Section Break",
+   "label": "Timing & Status Intelligence",
+   "depends_on": "enable_active_users",
+   "collapsible": 1,
+   "idx": 20
+  },
+  {
+   "fieldname": "heartbeat_interval",
+   "fieldtype": "Int",
+   "label": "Heartbeat Every (Seconds)",
+   "default": "30",
+   "description": "How often each open tab reports in. 10–300. Lower = more live, more requests.",
+   "idx": 21
+  },
+  {
+   "fieldname": "idle_after_minutes",
+   "fieldtype": "Int",
+   "label": "Mark Idle After (Minutes)",
+   "default": "5",
+   "description": "No mouse / keyboard activity for this long shows the user as Idle.",
+   "idx": 22
+  },
+  {
+   "fieldname": "pause_after_minutes",
+   "fieldtype": "Int",
+   "label": "Stop Tracking After Inactivity (Minutes)",
+   "default": "60",
+   "description": "After this much inactivity the tab stops reporting, the user drops off the list and your normal session-expiry rules can log them out. 0 = never stop.",
+   "idx": 23
+  },
+  {
+   "fieldname": "column_break_timing",
+   "fieldtype": "Column Break",
+   "idx": 24
+  },
+  {
+   "fieldname": "offline_after_seconds",
+   "fieldtype": "Int",
+   "label": "Remove From List After (Seconds)",
+   "default": "150",
+   "description": "A tab that has not reported for this long (closed, sleeping, offline) is removed. Auto-raised to at least 2.5 × heartbeat + 15.",
+   "idx": 25
+  },
+  {
+   "fieldname": "panel_refresh_seconds",
+   "fieldtype": "Int",
+   "label": "Panel Refresh (Seconds)",
+   "default": "15",
+   "description": "While the panel or full view is open it refreshes this often.",
+   "idx": 26
+  },
+  {
+   "fieldname": "smart_throttle",
+   "fieldtype": "Check",
+   "label": "Smart Throttle",
+   "default": "1",
+   "description": "Halves heartbeat frequency for hidden or idle tabs to save server load.",
+   "idx": 27
+  },
+  {
+   "fieldname": "section_panel",
+   "fieldtype": "Section Break",
+   "label": "Live Panel",
+   "description": "The pop-up list that opens from the icon.",
+   "depends_on": "enable_active_users",
+   "idx": 28
+  },
+  {
+   "fieldname": "panel_width",
+   "fieldtype": "Select",
+   "label": "Panel Width",
+   "options": "Compact\nNormal\nWide",
+   "default": "Normal",
+   "idx": 29
+  },
+  {
+   "fieldname": "panel_sort",
+   "fieldtype": "Select",
+   "label": "Sort By",
+   "options": "Status\nName\nOnline Longest\nMost Recent Activity",
+   "default": "Status",
+   "idx": 30
+  },
+  {
+   "fieldname": "panel_filter",
+   "fieldtype": "Select",
+   "label": "Start With Filter",
+   "options": "All\nActive\nIdle\nAway",
+   "default": "All",
+   "idx": 31
+  },
+  {
+   "fieldname": "column_break_panel",
+   "fieldtype": "Column Break",
+   "idx": 32
+  },
+  {
+   "fieldname": "panel_show_page",
+   "fieldtype": "Check",
+   "label": "Show What They're Working On",
+   "default": "1",
+   "idx": 33
+  },
+  {
+   "fieldname": "panel_show_device",
+   "fieldtype": "Check",
+   "label": "Show Device & Browser",
+   "default": "1",
+   "idx": 34
+  },
+  {
+   "fieldname": "panel_show_time",
+   "fieldtype": "Check",
+   "label": "Show Time Online",
+   "default": "1",
+   "idx": 35
+  },
+  {
+   "fieldname": "column_break_panel2",
+   "fieldtype": "Column Break",
+   "idx": 36
+  },
+  {
+   "fieldname": "panel_show_search",
+   "fieldtype": "Check",
+   "label": "Search Box",
+   "default": "1",
+   "idx": 37
+  },
+  {
+   "fieldname": "panel_group_status",
+   "fieldtype": "Check",
+   "label": "Group by Status",
+   "default": "0",
+   "idx": 38
+  },
+  {
+   "fieldname": "allow_export",
+   "fieldtype": "Check",
+   "label": "Managers Can Export the List (CSV)",
+   "default": "1",
+   "idx": 39
+  },
+  {
+   "fieldname": "section_appearance",
+   "fieldtype": "Section Break",
+   "label": "Navbar Icon Appearance",
+   "depends_on": "enable_active_users",
+   "collapsible": 1,
+   "idx": 40
+  },
+  {
+   "fieldname": "navbar_icon",
+   "fieldtype": "Attach Image",
+   "label": "Custom Icon",
+   "description": "Optional. Square SVG/PNG. Leave empty for the built-in live-users icon.",
+   "idx": 41
+  },
+  {
+   "fieldname": "icon_tooltip",
+   "fieldtype": "Data",
+   "label": "Tooltip",
+   "default": "Active Users",
+   "idx": 42
+  },
+  {
+   "fieldname": "launcher_place",
+   "fieldtype": "Select",
+   "label": "Where to Show",
+   "options": "Automatic\nNavbar\nSidebar\nFloating Button",
+   "default": "Automatic",
+   "description": "Automatic: top navbar on version 15, sidebar on version 16.",
+   "idx": 43
+  },
+  {
+   "fieldname": "icon_style",
+   "fieldtype": "Select",
+   "label": "Icon Style",
+   "options": "Live Icon\nAvatar Stack\nCount Chip",
+   "default": "Live Icon",
+   "description": "Avatar Stack shows the faces of up to 3 people online.",
+   "idx": 44
+  },
+  {
+   "fieldname": "icon_position",
+   "fieldtype": "Select",
+   "label": "Position (Navbar)",
+   "options": "Before Notifications\nAfter Notifications\nFirst in Navbar",
+   "default": "Before Notifications",
+   "idx": 45
+  },
+  {
+   "fieldname": "column_break_appearance",
+   "fieldtype": "Column Break",
+   "idx": 46
+  },
+  {
+   "fieldname": "show_count_badge",
+   "fieldtype": "Check",
+   "label": "Show Count Badge",
+   "default": "1",
+   "idx": 47
+  },
+  {
+   "fieldname": "badge_counts",
+   "fieldtype": "Select",
+   "label": "Badge Counts",
+   "options": "All Online\nActive Only",
+   "default": "All Online",
+   "depends_on": "show_count_badge",
+   "idx": 48
+  },
+  {
+   "fieldname": "badge_style",
+   "fieldtype": "Select",
+   "label": "Badge Style",
+   "options": "Number\nDot",
+   "default": "Number",
+   "depends_on": "show_count_badge",
+   "idx": 49
+  },
+  {
+   "fieldname": "show_on_mobile",
+   "fieldtype": "Check",
+   "label": "Show on Phones",
+   "default": "1",
+   "idx": 50
+  },
+  {
+   "fieldname": "pulse_animation",
+   "fieldtype": "Check",
+   "label": "Live Pulse Dot",
+   "default": "1",
+   "idx": 51
+  },
+  {
+   "fieldname": "keyboard_shortcut",
+   "fieldtype": "Check",
+   "label": "Keyboard Shortcut Ctrl + Shift + U",
+   "default": "1",
+   "idx": 52
+  },
+  {
+   "fieldname": "section_actions",
+   "fieldtype": "Section Break",
+   "label": "Actions & Notifications",
+   "depends_on": "enable_active_users",
+   "collapsible": 1,
+   "idx": 53
+  },
+  {
+   "fieldname": "allow_messaging",
+   "fieldtype": "Check",
+   "label": "Managers Can Send Pop-up Messages",
+   "default": "1",
+   "idx": 54
+  },
+  {
+   "fieldname": "allow_force_logout",
+   "fieldtype": "Check",
+   "label": "Managers Can Force Logout",
+   "default": "1",
+   "idx": 55
+  },
+  {
+   "fieldname": "column_break_actions",
+   "fieldtype": "Column Break",
+   "idx": 56
+  },
+  {
+   "fieldname": "notify_login_logout",
+   "fieldtype": "Check",
+   "label": "Notify Managers on Login / Logout",
+   "default": "0",
+   "description": "Shows a small toast to managers when someone logs in or out.",
+   "idx": 57
+  },
+  {
+   "fieldname": "notify_sound",
+   "fieldtype": "Check",
+   "label": "Sound with Login / Logout Notices",
+   "default": "0",
+   "depends_on": "notify_login_logout",
+   "idx": 58
+  },
+  {
+   "fieldname": "allow_open_profile",
+   "fieldtype": "Check",
+   "label": "Managers Can Open a User's Profile",
+   "default": "1",
+   "idx": 59
+  },
+  {
+   "fieldname": "section_log",
+   "fieldtype": "Section Break",
+   "label": "Session Log & History",
+   "depends_on": "enable_active_users",
+   "collapsible": 1,
+   "idx": 60
+  },
+  {
+   "fieldname": "keep_session_log",
+   "fieldtype": "Check",
+   "label": "Keep Session Log",
+   "default": "1",
+   "description": "Records every login / logout with duration, device and IP in Active User Session.",
+   "idx": 61
+  },
+  {
+   "fieldname": "column_break_log",
+   "fieldtype": "Column Break",
+   "idx": 62
+  },
+  {
+   "fieldname": "log_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Log For (Days)",
+   "default": "90",
+   "depends_on": "keep_session_log",
+   "idx": 63
+  },
+  {
+   "fieldname": "tab_login_page",
+   "fieldtype": "Tab Break",
+   "label": "Login Page",
+   "idx": 64
+  },
+  {
+   "fieldname": "section_theme",
+   "fieldtype": "Section Break",
+   "label": "Theme",
+   "idx": 65
+  },
+  {
+   "fieldname": "enable_login_theme",
+   "fieldtype": "Check",
+   "label": "Apply Theme on Login Page",
+   "default": "0",
+   "description": "Off = the standard login page is shown. Changes apply immediately on save.",
+   "idx": 66
+  },
+  {
+   "fieldname": "theme_mode",
+   "fieldtype": "Select",
+   "label": "Theme Mode",
+   "options": "Fixed\nDay & Night\nDaily Rotation\nRandom on Every Visit",
+   "default": "Fixed",
+   "description": "<b>Fixed</b>: always the Active Theme. <b>Day & Night</b>: switches by time. <b>Daily Rotation</b>: a new theme each day. <b>Random</b>: a different theme each visit. Rotation / Random use themes ticked 'Include in Rotation'. Scheduled occasions below always win.",
+   "idx": 67
+  },
+  {
+   "fieldname": "active_theme",
+   "fieldtype": "Link",
+   "label": "Active Theme",
+   "options": "Login Page Theme",
+   "idx": 68
+  },
+  {
+   "fieldname": "day_theme",
+   "fieldtype": "Link",
+   "label": "Day Theme",
+   "options": "Login Page Theme",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'",
+   "idx": 69
+  },
+  {
+   "fieldname": "night_theme",
+   "fieldtype": "Link",
+   "label": "Night Theme",
+   "options": "Login Page Theme",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'",
+   "idx": 70
+  },
+  {
+   "fieldname": "day_starts_at",
+   "fieldtype": "Time",
+   "label": "Day Starts At",
+   "default": "07:00:00",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'",
+   "idx": 71
+  },
+  {
+   "fieldname": "night_starts_at",
+   "fieldtype": "Time",
+   "label": "Night Starts At",
+   "default": "19:00:00",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'",
+   "idx": 72
+  },
+  {
+   "fieldname": "section_gallery",
+   "fieldtype": "Section Break",
+   "label": "Theme Gallery",
+   "idx": 73
+  },
+  {
+   "fieldname": "theme_gallery",
+   "fieldtype": "HTML",
+   "label": "Theme Gallery",
+   "idx": 74
+  },
+  {
+   "fieldname": "section_schedule",
+   "fieldtype": "Section Break",
+   "label": "Occasion Schedule",
+   "collapsible": 1,
+   "description": "Show a specific theme between two dates (e.g. Independence Day). Overrides the theme mode.",
+   "idx": 75
+  },
+  {
+   "fieldname": "theme_schedule",
+   "fieldtype": "Table",
+   "label": "Schedule",
+   "options": "Login Page Schedule",
+   "idx": 76
+  },
+  {
+   "fieldname": "section_branding",
+   "fieldtype": "Section Break",
+   "label": "Branding & Text",
+   "idx": 77
+  },
+  {
+   "fieldname": "brand_title",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "default": "",
+   "description": "Leave empty to use the site's name from Website Settings.",
+   "idx": 78
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline",
+   "default": "Smart ERP for smart businesses",
+   "idx": 79
+  },
+  {
+   "fieldname": "login_logo",
+   "fieldtype": "Attach Image",
+   "label": "Login Logo",
+   "description": "Shown on the login card and brand panel. Leave empty to use the website logo.",
+   "idx": 80
+  },
+  {
+   "fieldname": "column_break_branding",
+   "fieldtype": "Column Break",
+   "idx": 81
+  },
+  {
+   "fieldname": "welcome_heading",
+   "fieldtype": "Data",
+   "label": "Welcome Heading",
+   "default": "Welcome back",
+   "idx": 82
+  },
+  {
+   "fieldname": "welcome_subtext",
+   "fieldtype": "Data",
+   "label": "Welcome Sub-text",
+   "default": "Sign in to continue to your workspace",
+   "idx": 83
+  },
+  {
+   "fieldname": "feature_points",
+   "fieldtype": "Small Text",
+   "label": "Highlights (One per Line)",
+   "default": "Real-time inventory & production\nFBR-ready invoicing\nFinance, HR & payroll in one place\nSecure, cloud-based access",
+   "description": "Shown on split-layout themes.",
+   "idx": 84
+  },
+  {
+   "fieldname": "footer_text",
+   "fieldtype": "Data",
+   "label": "Footer Text",
+   "default": "© {year}. All rights reserved.",
+   "description": "{year} is replaced with the current year.",
+   "idx": 85
+  },
+  {
+   "fieldname": "section_widgets",
+   "fieldtype": "Section Break",
+   "label": "Smart Login Helpers",
+   "collapsible": 1,
+   "idx": 86
+  },
+  {
+   "fieldname": "show_greeting",
+   "fieldtype": "Check",
+   "label": "Time-based Greeting",
+   "default": "1",
+   "description": "Good morning / afternoon / evening.",
+   "idx": 87
+  },
+  {
+   "fieldname": "show_clock",
+   "fieldtype": "Check",
+   "label": "Live Clock & Date",
+   "default": "1",
+   "idx": 88
+  },
+  {
+   "fieldname": "show_caps_lock_warning",
+   "fieldtype": "Check",
+   "label": "Caps Lock Warning",
+   "default": "1",
+   "idx": 89
+  },
+  {
+   "fieldname": "column_break_widgets",
+   "fieldtype": "Column Break",
+   "idx": 90
+  },
+  {
+   "fieldname": "show_password_toggle",
+   "fieldtype": "Check",
+   "label": "Show / Hide Password Button",
+   "default": "1",
+   "idx": 91
+  },
+  {
+   "fieldname": "remember_last_email",
+   "fieldtype": "Check",
+   "label": "Remember Last Email on This Device",
+   "default": "1",
+   "idx": 92
+  },
+  {
+   "fieldname": "show_connection_status",
+   "fieldtype": "Check",
+   "label": "Offline Warning & Secure Connection Badge",
+   "default": "1",
+   "idx": 93
+  },
+  {
+   "fieldname": "hide_website_navbar",
+   "fieldtype": "Check",
+   "label": "Hide Website Navbar & Footer on Login",
+   "default": "1",
+   "idx": 94
+  },
+  {
+   "fieldname": "section_floating",
+   "fieldtype": "Section Break",
+   "label": "Floating Images",
+   "collapsible": 1,
+   "description": "Pictures that float on themes such as Floating Showcase, Floating Islands, Polaroid Wall, Bento and Photo Split.",
+   "idx": 95
+  },
+  {
+   "fieldname": "use_builtin_illustrations",
+   "fieldtype": "Check",
+   "label": "Use Built-in Illustrations",
+   "default": "1",
+   "description": "Dashboard, invoice, stock, production and team cards. Used when no images are uploaded below, or mixed in.",
+   "idx": 96
+  },
+  {
+   "fieldname": "floating_mix",
+   "fieldtype": "Select",
+   "label": "When Both Exist",
+   "options": "My Images First\nMy Images Only\nMix Both",
+   "default": "My Images First",
+   "idx": 97
+  },
+  {
+   "fieldname": "floating_count",
+   "fieldtype": "Int",
+   "label": "Maximum Floating Images",
+   "default": "6",
+   "description": "1 to 10",
+   "idx": 98
+  },
+  {
+   "fieldname": "column_break_floating",
+   "fieldtype": "Column Break",
+   "idx": 99
+  },
+  {
+   "fieldname": "floating_motion",
+   "fieldtype": "Select",
+   "label": "Motion",
+   "options": "Gentle Float\nDrift\nOrbit\nStatic",
+   "default": "Gentle Float",
+   "idx": 100
+  },
+  {
+   "fieldname": "floating_parallax",
+   "fieldtype": "Check",
+   "label": "Follow Mouse (Parallax)",
+   "default": "1",
+   "idx": 101
+  },
+  {
+   "fieldname": "floating_on_all_themes",
+   "fieldtype": "Check",
+   "label": "Show Floating Images on Every Theme",
+   "default": "0",
+   "description": "Off = only themes designed for floating images show them.",
+   "idx": 102
+  },
+  {
+   "fieldname": "floating_images",
+   "fieldtype": "Table",
+   "label": "My Floating Images",
+   "options": "Login Page Image",
+   "idx": 103
+  },
+  {
+   "fieldname": "section_notice",
+   "fieldtype": "Section Break",
+   "label": "Notice Banner",
+   "collapsible": 1,
+   "description": "Show a message on the login card, e.g. planned maintenance.",
+   "idx": 104
+  },
+  {
+   "fieldname": "notice_enabled",
+   "fieldtype": "Check",
+   "label": "Show Notice",
+   "default": "0",
+   "idx": 105
+  },
+  {
+   "fieldname": "notice_style",
+   "fieldtype": "Select",
+   "label": "Style",
+   "options": "Info\nSuccess\nWarning\nDanger",
+   "default": "Info",
+   "depends_on": "notice_enabled",
+   "idx": 106
+  },
+  {
+   "fieldname": "column_break_notice",
+   "fieldtype": "Column Break",
+   "idx": 107
+  },
+  {
+   "fieldname": "notice_text",
+   "fieldtype": "Small Text",
+   "label": "Notice Text",
+   "depends_on": "notice_enabled",
+   "idx": 108
+  },
+  {
+   "fieldname": "notice_until",
+   "fieldtype": "Datetime",
+   "label": "Hide Notice After",
+   "depends_on": "notice_enabled",
+   "description": "Optional. The notice disappears automatically after this time.",
+   "idx": 109
+  },
+  {
+   "fieldname": "section_overrides",
+   "fieldtype": "Section Break",
+   "label": "Overrides & Advanced",
+   "collapsible": 1,
+   "description": "These override the colours of whichever theme is shown.",
+   "idx": 110
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Colour Override",
+   "idx": 111
+  },
+  {
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour Override",
+   "idx": 112
+  },
+  {
+   "fieldname": "background_image",
+   "fieldtype": "Attach Image",
+   "label": "Background Image Override",
+   "idx": 113
+  },
+  {
+   "fieldname": "column_break_overrides",
+   "fieldtype": "Column Break",
+   "idx": 114
+  },
+  {
+   "fieldname": "card_position",
+   "fieldtype": "Select",
+   "label": "Card Position (Centered Themes)",
+   "options": "Theme Default\nLeft\nCenter\nRight",
+   "default": "Theme Default",
+   "idx": 115
+  },
+  {
+   "fieldname": "enable_animations",
+   "fieldtype": "Check",
+   "label": "Animations",
+   "default": "1",
+   "description": "Always reduced automatically for visitors who prefer reduced motion.",
+   "idx": 116
+  },
+  {
+   "fieldname": "custom_css",
+   "fieldtype": "Code",
+   "label": "Global Custom CSS",
+   "options": "CSS",
+   "description": "Applied on top of every theme.",
+   "idx": 117
+  }
+ ],
+ "issingle": 1
+}

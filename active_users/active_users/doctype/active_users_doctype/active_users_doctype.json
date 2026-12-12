@@ -1,0 +1,67 @@
+{
+ "doctype": "DocType",
+ "name": "Active Users DocType",
+ "module": "Active Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-12-12 14:09:38.994401",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [],
+ "field_order": [
+  "document_type",
+  "effect",
+  "color_palette",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "DocType",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4,
+   "idx": 1
+  },
+  {
+   "fieldname": "effect",
+   "fieldtype": "Select",
+   "label": "Effect",
+   "options": "Default\nRising Stars\nFalling Snow\nConfetti\nBubbles\nFireflies\nTwinkling Stars\nShooting Stars\nRain\nHearts\nPetals\nAutumn Leaves\nBalloons\nEmoji Rain\nFireworks\nFloating Orbs\nSparkle Dust",
+   "default": "Default",
+   "in_list_view": 1,
+   "columns": 3,
+   "idx": 2
+  },
+  {
+   "fieldname": "color_palette",
+   "fieldtype": "Select",
+   "label": "Colours",
+   "options": "Default\nFestive (Original)\nGold & Silver\nPastel\nBrand Blue\nRainbow\nWinter\nGreen & White\nNeutral (v16)\nOcean\nSunset\nNeon\nCandy\nAutumn\nMonochrome",
+   "default": "Default",
+   "in_list_view": 1,
+   "columns": 3,
+   "idx": 3
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "No Effect",
+   "default": "0",
+   "in_list_view": 1,
+   "columns": 1,
+   "idx": 4
+  }
+ ],
+ "istable": 1
+}

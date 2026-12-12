@@ -1,0 +1,160 @@
+{
+ "doctype": "DocType",
+ "name": "Login Page Theme",
+ "module": "Active Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-11-29 16:00:00.000000",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "theme_name",
+  "base_template",
+  "enabled",
+  "include_in_rotation",
+  "column_break_main",
+  "is_builtin",
+  "description",
+  "section_colors",
+  "primary_color",
+  "accent_color",
+  "column_break_colors",
+  "background_color",
+  "background_image",
+  "section_preview",
+  "preview_html",
+  "section_css",
+  "custom_css"
+ ],
+ "fields": [
+  {
+   "fieldname": "theme_name",
+   "fieldtype": "Data",
+   "label": "Theme Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "base_template",
+   "fieldtype": "Select",
+   "label": "Design Template",
+   "options": "aurora\ncorporate\nminimal\nmidnight\nsunset\nocean\nemerald\nindustrial\ntextile\ngeometric\nconstellation\nphoto\nroyal\nclinical\npastel\nshowcase\nbento\nislands\npolaroids\nstack\nbanner\nmesh\nskyline\npaper\nphotosplit",
+   "reqd": 1,
+   "default": "aurora",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The built-in design (layout, animation, decorations) this theme is based on."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "include_in_rotation",
+   "fieldtype": "Check",
+   "label": "Include in Rotation / Random",
+   "default": "1",
+   "description": "Used when the Login Page theme mode is Daily Rotation or Random on Every Visit."
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_builtin",
+   "fieldtype": "Check",
+   "label": "Built-in Theme",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_colors",
+   "fieldtype": "Section Break",
+   "label": "Colours & Background"
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Colour"
+  },
+  {
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour"
+  },
+  {
+   "fieldname": "column_break_colors",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "background_color",
+   "fieldtype": "Color",
+   "label": "Page Background Colour"
+  },
+  {
+   "fieldname": "background_image",
+   "fieldtype": "Attach Image",
+   "label": "Background Image",
+   "description": "Optional. Works best with the 'photo' template but can be used with any template."
+  },
+  {
+   "fieldname": "section_preview",
+   "fieldtype": "Section Break",
+   "label": "Preview"
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Preview"
+  },
+  {
+   "fieldname": "section_css",
+   "fieldtype": "Section Break",
+   "label": "Custom CSS",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "custom_css",
+   "fieldtype": "Code",
+   "label": "Custom CSS",
+   "options": "CSS",
+   "description": "Extra CSS applied only while this theme is active. Scope rules with body.au-lt"
+  }
+ ],
+ "autoname": "field:theme_name",
+ "naming_rule": "By fieldname",
+ "title_field": "theme_name",
+ "show_title_field_in_link": 0
+}

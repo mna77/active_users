@@ -1,0 +1,70 @@
+{
+ "doctype": "DocType",
+ "name": "Login Page Schedule",
+ "module": "Active Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-11-29 16:00:00.000000",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [],
+ "field_order": [
+  "label",
+  "from_date",
+  "to_date",
+  "theme",
+  "repeat_yearly"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Occasion",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "e.g. Independence Day, Eid, Year End"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "theme",
+   "fieldtype": "Link",
+   "label": "Theme",
+   "options": "Login Page Theme",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "repeat_yearly",
+   "fieldtype": "Check",
+   "label": "Repeat Every Year",
+   "default": "0",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "istable": 1
+}

@@ -1,0 +1,48 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Login Preview") }}{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block page_content %}
+<div class="au-lt-preview-bar">
+	<span class="au-lt-pb-label">{{ _("Preview") }} {{ au_index }}/{{ au_themes|length }}</span>
+	<strong class="au-lt-pb-name">{{ au_current }}</strong>
+	<a class="au-lt-pb-btn" href="/login-preview?au_theme={{ au_prev|urlencode }}" title="{{ _('Previous theme') }}">&#8592;</a>
+	<a class="au-lt-pb-btn" href="/login-preview?au_theme={{ au_next|urlencode }}" title="{{ _('Next theme') }}">&#8594;</a>
+	<a class="au-lt-pb-btn au-lt-pb-apply" href="/app/active-users-settings?au_apply={{ au_current|urlencode }}">{{ _("Apply this theme") }}</a>
+	<a class="au-lt-pb-btn" href="/app/active-users-settings">{{ _("Settings") }}</a>
+</div>
+
+<section class="for-login">
+	<div class="page-card-head">
+		<img class="app-logo" src="{{ au_logo }}" alt="">
+		<h4>{{ _("Login") }}</h4>
+	</div>
+	<div class="login-content page-card">
+		<form class="form-signin form-login" role="form" onsubmit="return false;">
+			<div class="page-card-body">
+				<div class="form-group">
+					<label class="form-label sr-only" for="login_email">{{ _("Email") }}</label>
+					<div class="email-field">
+						<input type="text" id="login_email" class="form-control" placeholder="jane@example.com" autocomplete="off">
+						<svg class="field-icon email-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="form-label sr-only" for="login_password">{{ _("Password") }}</label>
+					<div class="password-field">
+						<input type="password" id="login_password" class="form-control" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" autocomplete="new-password">
+						<svg class="field-icon password-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+					</div>
+				</div>
+				<p class="forgot-password-message"><a href="#" onclick="return false;">{{ _("Forgot Password?") }}</a></p>
+			</div>
+			<div class="page-card-actions">
+				<button class="btn btn-sm btn-primary btn-block btn-login" type="button">{{ _("Login") }}</button>
+			</div>
+		</form>
+	</div>
+</section>
+{% endblock %}

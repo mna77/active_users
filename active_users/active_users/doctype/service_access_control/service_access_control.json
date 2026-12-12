@@ -1,0 +1,367 @@
+{
+ "actions": [],
+ "creation": "2026-12-05 12:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_status",
+  "status_html",
+  "sb_state",
+  "service_status",
+  "suspension_mode",
+  "reason",
+  "cb1",
+  "suspended_on",
+  "suspended_by",
+  "cb2",
+  "resumed_on",
+  "resumed_by",
+  "sb_notice",
+  "notice_title",
+  "message",
+  "sb_bill",
+  "amount_due",
+  "currency",
+  "cb3",
+  "invoice_no",
+  "due_date",
+  "cb4",
+  "payment_details",
+  "payment_link",
+  "sb_contact",
+  "provider_name",
+  "contact_phone",
+  "cb5",
+  "whatsapp",
+  "contact_email",
+  "sb_auto",
+  "auto_suspend_on",
+  "auto_resume_on",
+  "show_warning",
+  "cb6",
+  "warning_days",
+  "warn_allowed_users",
+  "warning_message",
+  "banner_style",
+  "allow_hide_banner",
+  "sb_access",
+  "allowed_users",
+  "show_banner_to_allowed"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "idx": 1,
+   "label": "Status"
+  },
+  {
+   "fieldname": "status_html",
+   "fieldtype": "HTML",
+   "idx": 2,
+   "label": "Status Panel"
+  },
+  {
+   "fieldname": "sb_state",
+   "fieldtype": "Section Break",
+   "idx": 3
+  },
+  {
+   "default": "Active",
+   "fieldname": "service_status",
+   "fieldtype": "Select",
+   "idx": 4,
+   "in_list_view": 1,
+   "label": "Service Status",
+   "options": "Active\nSuspended",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suspension_mode",
+   "fieldtype": "Select",
+   "label": "When Suspended",
+   "options": "Block Access\nRead Only",
+   "default": "Block Access",
+   "description": "Read Only: people can still sign in and look at records, but cannot create, change, submit or delete anything.",
+   "idx": 5
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Data",
+   "idx": 6,
+   "label": "Reason (internal)"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 7
+  },
+  {
+   "fieldname": "suspended_on",
+   "fieldtype": "Datetime",
+   "idx": 8,
+   "label": "Suspended On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suspended_by",
+   "fieldtype": "Data",
+   "idx": 9,
+   "label": "Suspended By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 10
+  },
+  {
+   "fieldname": "resumed_on",
+   "fieldtype": "Datetime",
+   "idx": 11,
+   "label": "Resumed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resumed_by",
+   "fieldtype": "Data",
+   "idx": 12,
+   "label": "Resumed By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_notice",
+   "fieldtype": "Section Break",
+   "idx": 13,
+   "label": "Notice Shown To Users"
+  },
+  {
+   "default": "Service temporarily suspended",
+   "fieldname": "notice_title",
+   "fieldtype": "Data",
+   "idx": 14,
+   "label": "Title"
+  },
+  {
+   "description": "Leave empty for the standard text.",
+   "fieldname": "message",
+   "fieldtype": "Text Editor",
+   "idx": 15,
+   "label": "Message"
+  },
+  {
+   "fieldname": "sb_bill",
+   "fieldtype": "Section Break",
+   "idx": 16,
+   "label": "Outstanding Invoice"
+  },
+  {
+   "fieldname": "amount_due",
+   "fieldtype": "Currency",
+   "idx": 17,
+   "label": "Amount Due",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "idx": 18,
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 19
+  },
+  {
+   "fieldname": "invoice_no",
+   "fieldtype": "Data",
+   "idx": 20,
+   "label": "Invoice No"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "idx": 21,
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break",
+   "idx": 22
+  },
+  {
+   "description": "Bank account, JazzCash/EasyPaisa etc. Shown on the suspended page.",
+   "fieldname": "payment_details",
+   "fieldtype": "Small Text",
+   "idx": 23,
+   "label": "How To Pay"
+  },
+  {
+   "fieldname": "payment_link",
+   "fieldtype": "Data",
+   "label": "Pay Online Link",
+   "description": "Optional https link shown as a 'Pay now' button.",
+   "options": "URL",
+   "idx": 24
+  },
+  {
+   "fieldname": "sb_contact",
+   "fieldtype": "Section Break",
+   "idx": 25,
+   "label": "Your Contact Details"
+  },
+  {
+   "default": "",
+   "fieldname": "provider_name",
+   "fieldtype": "Data",
+   "idx": 26,
+   "label": "Company",
+   "description": "Your company name, shown on the notice."
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "idx": 27,
+   "label": "Phone"
+  },
+  {
+   "fieldname": "cb5",
+   "fieldtype": "Column Break",
+   "idx": 28
+  },
+  {
+   "description": "With country code, e.g. 923001234567",
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "idx": 29,
+   "label": "WhatsApp Number"
+  },
+  {
+   "default": "",
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "idx": 30,
+   "label": "Email"
+  },
+  {
+   "fieldname": "sb_auto",
+   "fieldtype": "Section Break",
+   "idx": 31,
+   "label": "Automatic Suspension & Warning"
+  },
+  {
+   "description": "Access is suspended automatically on this date (checked every 15 minutes). Cleared on resume.",
+   "fieldname": "auto_suspend_on",
+   "fieldtype": "Date",
+   "idx": 32,
+   "label": "Suspend Automatically On"
+  },
+  {
+   "fieldname": "auto_resume_on",
+   "fieldtype": "Date",
+   "label": "Resume Automatically On",
+   "description": "Optional. Access comes back on this date, e.g. after a promised payment.",
+   "idx": 33
+  },
+  {
+   "default": "1",
+   "fieldname": "show_warning",
+   "fieldtype": "Check",
+   "idx": 34,
+   "label": "Show Warning Banner Before Suspension"
+  },
+  {
+   "fieldname": "cb6",
+   "fieldtype": "Column Break",
+   "idx": 35
+  },
+  {
+   "default": "3",
+   "fieldname": "warning_days",
+   "fieldtype": "Int",
+   "idx": 36,
+   "label": "Warn This Many Days Before"
+  },
+  {
+   "default": "0",
+   "fieldname": "warn_allowed_users",
+   "fieldtype": "Check",
+   "idx": 37,
+   "label": "Also Warn Allowed Users"
+  },
+  {
+   "description": "Leave empty for the standard text.",
+   "fieldname": "warning_message",
+   "fieldtype": "Small Text",
+   "idx": 38,
+   "label": "Warning Text"
+  },
+  {
+   "fieldname": "banner_style",
+   "fieldtype": "Select",
+   "label": "Banner Style",
+   "options": "Soft\nBold",
+   "default": "Soft",
+   "idx": 39
+  },
+  {
+   "fieldname": "allow_hide_banner",
+   "fieldtype": "Check",
+   "label": "Users Can Hide the Banner for Today",
+   "default": "1",
+   "idx": 40
+  },
+  {
+   "description": "Administrator always keeps access. Add your own support users here.",
+   "fieldname": "sb_access",
+   "fieldtype": "Section Break",
+   "idx": 41,
+   "label": "Who Keeps Access While Suspended"
+  },
+  {
+   "fieldname": "allowed_users",
+   "fieldtype": "Table",
+   "idx": 42,
+   "label": "Allowed Users",
+   "options": "Active Users Member"
+  },
+  {
+   "fieldname": "show_banner_to_allowed",
+   "fieldtype": "Check",
+   "label": "Show a 'Suspended' Banner to Allowed Users",
+   "default": "1",
+   "description": "Administrator and allowed users see a red banner while the service is suspended.",
+   "idx": 43
+  }
+ ],
+ "hide_toolbar": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-12 14:44:26.295605",
+ "modified_by": "Administrator",
+ "module": "Active Users",
+ "name": "Service Access Control",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Administrator",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
